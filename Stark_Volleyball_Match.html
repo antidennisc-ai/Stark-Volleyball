@@ -1,0 +1,530 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://www.youtube.com https://s.ytimg.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com; style-src 'unsafe-inline'; img-src data: blob: https://i.ytimg.com; media-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stark Volleyball ｜ 比賽分析 ｜ Design by Dennis Chung</title>
+<style>
+:root{--red:#e3202d;--red2:#ff4b55;--bg:#0d0c0c;--card:#1b1919;--card2:#141212;--line:#2f2c2c;--ink:#f5f5f5;--mute:#a9a4a4}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;min-height:100vh;background:radial-gradient(1200px 500px at 85% -10%,#3a0d11 0,transparent 60%) fixed,var(--bg);color:var(--ink);font:15px/1.6 system-ui,"PingFang HK","Microsoft JhengHei",sans-serif}
+main{width:min(1320px,95%);margin:auto;padding-bottom:40px}
+h1,h2,h3,p{margin:0}p{color:#d3cfcf}
+small,.mute{color:var(--mute);font-size:13px}
+a{color:var(--red2)}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:14px 0;border-bottom:2px solid var(--red);margin-bottom:16px}
+.brand{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-size:22px;letter-spacing:3px;font-weight:900}.logo em{color:var(--red);font-style:normal}
+.mark{display:inline-grid;place-items:center;width:34px;height:34px;background:var(--red);color:#fff;font:900 italic 22px/1 Arial,sans-serif;transform:skewX(-10deg);border-radius:4px;letter-spacing:0}
+.byline{color:#9a9696;font-size:12px;letter-spacing:1.5px;text-transform:uppercase}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button,select,input,label.btn{font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:#262323;border:1px solid #3a3636;border-radius:8px;padding:8px 12px;cursor:pointer}
+input[type=text],input[type=url]{cursor:text;font-weight:400;font-size:16px;width:100%}
+button:hover,label.btn:hover{border-color:var(--red);background:#3a1418}
+button.hot,label.hot{background:var(--red);border-color:var(--red);color:#fff}button.hot:hover,label.hot:hover{background:var(--red2)}
+button.sel{background:var(--red);border-color:var(--red);color:#fff}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #fff;outline-offset:1px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.tag{font-size:12px;letter-spacing:1.4px;color:var(--red2);font-weight:700;text-transform:uppercase}
+kbd{display:inline-block;min-width:20px;text-align:center;font:700 12px/18px Consolas,monospace;background:#0d0c0c;border:1px solid #4a4545;border-radius:4px;padding:0 4px;margin-right:5px;color:#fff}
+[hidden]{display:none!important}
+</style></head><body><main>
+<header><div class="brand"><b class="logo"><span class="mark">S</span>STARK <em>VOLLEYBALL</em></b><small class="byline">Design by Dennis Chung</small></div>
+<div class="row" id="tools"><a class="navlink" href="Stark_Volleyball.html">單球分析 →</a><button id="exp" hidden>匯出記錄</button><label class="btn" id="impL">讀取記錄<input type="file" id="imp" accept=".json" hidden></label><button id="csv" hidden>下載 CSV</button><button id="prt" hidden>列印報告 / PDF</button></div></header>
+
+<style>
+#setup{display:grid;grid-template-columns:1.1fr 1fr;gap:14px}
+#setup h1{font-size:clamp(26px,3vw,38px);line-height:1.15;margin:8px 0 10px}
+#setup .box{display:flex;flex-direction:column;gap:12px}
+.lbl{font-size:13px;color:var(--mute);display:flex;flex-direction:column;gap:5px}
+.pos{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.pos button{padding:12px 4px;display:flex;flex-direction:column;align-items:center;gap:2px}.pos small{font-weight:400;font-size:11px;color:inherit;opacity:.75}
+.warn{background:#2a1316;border-left:3px solid var(--red);padding:10px 12px;border-radius:0 8px 8px 0;font-size:13px;color:#f0d6d8}
+.warn code{background:#0d0c0c;padding:1px 6px;border-radius:4px;color:#fff;font-size:12px;overflow-wrap:anywhere}
+#setErr{color:var(--red2);font-weight:600;min-height:20px}
+.or{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:12px}.or:before,.or:after{content:"";flex:1;border-top:1px solid var(--line)}
+@media(max-width:860px){#setup{grid-template-columns:1fr}.pos{grid-template-columns:repeat(3,1fr)}}
+</style>
+<section id="setup">
+ <div class="box">
+  <div class="tag">比賽分析　／　MATCH REVIEW</div>
+  <h1>貼上比賽片，揀一位球員，整場逐球記錄</h1>
+  <p>系統按崗位整理每次觸球：主攻看攻擊與接發，二傳看出手位置穩定性與分配，自由人看接發到位率。觸球用快捷鍵記錄，位置在畫面點一下。</p>
+  <label class="lbl">YouTube 連結<input type="url" id="yt" placeholder="https://www.youtube.com/watch?v=…" autocomplete="off"></label>
+  <div class="or">或者</div>
+  <div class="row"><label class="btn">選擇本機影片<input type="file" id="file" accept="video/*,.mp4,.mov,.m4v,.webm" hidden></label><small id="fileName">未選擇</small></div>
+  <div class="warn" id="fileWarn" hidden><b>由檔案直接開啟時，YouTube 會顯示「錯誤 153」。</b>YouTube 規定嵌入播放要有網址來源。請在這個 HTML 所在資料夾開終端機，執行 <code>python3 -m http.server 8000</code>，再用瀏覽器開 <code>http://localhost:8000/Stark_Volleyball_Match.html</code>。或者改用本機影片。</div>
+ </div>
+ <div class="box">
+  <div class="tag">分析哪一位？</div>
+  <div class="row" style="flex-wrap:nowrap"><label class="lbl" style="flex:0 0 110px">球衣號碼<input type="text" id="num" inputmode="numeric" maxlength="3" placeholder="例如 7"></label><label class="lbl" style="flex:1">特徵（方便你認人）<input type="text" id="desc" maxlength="40" placeholder="例如 紅衫、左手、長頭髮"></label></div>
+  <label class="lbl">崗位</label>
+  <div class="pos" id="posPick"></div>
+  <label class="lbl">比賽名稱（選填）<input type="text" id="match" maxlength="60" placeholder="例如 聯賽 第三輪 vs 某隊"></label>
+  <button class="hot" id="go" style="padding:13px;font-size:16px">開始記錄</button>
+  <div id="setErr" role="status"></div>
+  <small>記錄自動存在這部電腦的瀏覽器內，同一條片再開會問你是否接續。要長期保存請按「匯出記錄」。</small>
+ </div>
+</section>
+
+<style>
+#work{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(330px,1fr);gap:14px;align-items:start}
+.stage{position:relative;aspect-ratio:16/9;background:#000;border-radius:12px 12px 0 0;overflow:hidden}
+#media iframe,#media video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+#ov{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.stage.aim #ov{cursor:crosshair}.stage.free #ov{pointer-events:none}
+#stageMsg{position:absolute;inset:auto 10px 10px 10px;background:#000c;border-left:3px solid var(--red);padding:10px 12px;font-size:13px;border-radius:0 8px 8px 0}
+#ask{background:var(--red);color:#fff;padding:9px 12px;font-weight:600;display:flex;gap:8px;align-items:center;flex-wrap:wrap;min-height:50px}
+#ask.idle{background:#1f1c1c;color:var(--mute);font-weight:400}
+#ask button{background:#0d0c0c;border-color:#0d0c0c;color:#fff;padding:6px 10px}#ask button:hover{background:#fff;color:#111}
+#ask button.on{background:#fff;color:#111}
+#ask .q{margin-right:6px}
+.player{background:var(--card);border:1px solid var(--line);border-radius:12px}
+.ctl{padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+#tl{position:relative;height:16px;background:#2a2727;border-radius:6px;cursor:pointer;overflow:hidden}
+#tl .now{position:absolute;top:0;bottom:0;width:2px;background:#fff}
+#tl .m{position:absolute;top:3px;bottom:3px;width:3px;border-radius:2px;background:var(--red2)}
+#clock{font:600 14px Consolas,monospace;font-variant-numeric:tabular-nums}
+.pad{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.pad button{padding:9px 2px;display:flex;flex-direction:column;align-items:center;gap:2px}.pad button.main{border-color:var(--red)}
+.pad small{font-size:11px;color:inherit;opacity:.8;font-weight:400}
+@media(max-width:950px){#work{grid-template-columns:1fr}.pad{grid-template-columns:repeat(4,1fr)}}
+.side .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:12px}
+#who{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+#who .num{font:900 30px/1 Arial,sans-serif;background:#fff;color:#111;border-radius:8px;padding:8px 10px;min-width:56px;text-align:center}
+#who b{display:block;font-size:17px}
+.list{max-height:520px;overflow:auto;border-top:1px solid var(--line)}
+.list table{width:100%;border-collapse:collapse;font-size:13px}
+.list td{padding:6px 4px;border-bottom:1px solid #262323;vertical-align:middle}
+.list tr.cur{background:#2a1316}
+.list select{padding:3px 4px;font-size:12px;font-weight:400;max-width:96px}
+.list button{padding:3px 7px;font-size:12px}
+.list .t{font:600 12px Consolas,monospace;color:#fff;background:none;border:0;padding:3px 0;text-decoration:underline dotted}
+.keys div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #262323;padding:6px 0;font-size:13px}
+#calInfo{font-size:13px;margin:8px 0}
+</style>
+<section id="work" hidden>
+ <div>
+  <div class="player">
+   <div class="stage" id="stage"><div id="media"></div><svg id="ov" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-label="點擊畫面播放或暫停，記錄時點選球員位置"></svg><div id="stageMsg" hidden></div></div>
+   <div id="ask" class="idle" role="status"></div>
+   <div class="ctl">
+    <div id="tl" title="已記錄的觸球，點擊跳到該時間"><i class="now"></i></div>
+    <div class="row" style="justify-content:space-between">
+     <div class="row"><button class="hot" id="play">播放</button><button id="b5">−5 秒</button><button id="f1">−1 格</button><button id="f2">+1 格</button><button id="a5">+5 秒</button>
+      <select id="rate" aria-label="播放速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value=".75">0.75×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></div>
+     <div class="row"><span id="clock">0:00.0</span></div>
+    </div>
+    <div class="row" style="justify-content:space-between">
+     <div class="row"><small>局</small><button id="setDn">−</button><b id="setNo" style="min-width:18px;text-align:center">1</b><button id="setUp">+</button>
+      <label class="row mute" style="gap:5px;font-size:13px"><input type="checkbox" id="auto" checked style="accent-color:var(--red)">記錄後繼續播放</label></div>
+     <div class="row"><button id="free" title="暫時直接操作 YouTube 播放器，例如略過廣告">解鎖播放器</button><button id="undo">撤銷</button></div>
+    </div>
+    <div class="pad" id="pad"></div>
+   </div>
+  </div>
+ </div>
+ <aside class="box side">
+  <div id="who"></div>
+  <div class="tabs"><button id="tabL" class="sel">觸球列表</button><button id="tabC">球場校準</button><button id="tabK">快捷鍵</button></div>
+  <div id="paneL"><div class="row" style="justify-content:space-between;margin-bottom:6px"><small id="count"></small><select id="filter" aria-label="篩選動作"></select></div><div class="list"><table><tbody id="rows"></tbody></table></div></div>
+  <div id="paneC" hidden>
+   <p style="font-size:14px">底線後方高位固定機位：暫停在看得清四條邊線的畫面，按次序點四個角。之後每次點球員雙腳位置，系統會換算成場上座標（米），用來計二傳出手位置穩定性及各號位分佈。</p>
+   <div id="calInfo" class="warn"></div>
+   <div class="row"><button class="hot" id="calGo">開始校準</button><button id="calClr">清除校準</button></div>
+   <p class="mute" style="margin-top:10px;font-size:12px">次序：① 近鏡頭左角 ② 近鏡頭右角 ③ 遠端右角 ④ 遠端左角。鏡頭移動或轉換機位後要重新校準。兩隊換場不用重做，系統會按半場自動轉換。</p>
+  </div>
+  <div id="paneK" class="keys" hidden></div>
+ </aside>
+</section>
+
+<style>
+#report{margin-top:16px}
+.band{background:linear-gradient(150deg,#3a0d11,#1b1919 55%);border:1px solid #4a1a1e;border-top:4px solid var(--red);border-radius:14px;padding:22px}
+.band h2{font-size:clamp(24px,2.6vw,34px);line-height:1.2;margin:8px 0 14px}
+.figs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.figs div{background:#0d0c0cb0;border-radius:10px;padding:12px}
+.figs b{display:block;font:800 clamp(22px,2.4vw,32px)/1.15 system-ui;color:#fff;font-variant-numeric:tabular-nums}
+.figs small{display:block}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px;margin-top:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;break-inside:avoid}
+.card h3{font-size:17px;margin:4px 0 10px}
+.kv{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #2a2727;padding:5px 0;font-size:14px}.kv b{font-variant-numeric:tabular-nums}
+.dist{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:10px 0 4px;background:#2a2727}
+.dist i{display:block;height:100%}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--mute)}.legend span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;background:var(--c)}
+.bars div{display:grid;grid-template-columns:96px 1fr 70px;gap:8px;align-items:center;font-size:13px;margin:5px 0}
+.bars i{display:block;height:9px;border-radius:5px;background:var(--red)}
+.bars span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.court{width:100%;max-width:320px;display:block;margin:6px auto}
+.tips p{font-size:14px;margin:6px 0;padding-left:12px;border-left:3px solid var(--red)}
+table.per{width:100%;border-collapse:collapse;font-size:13px}table.per td,table.per th{padding:5px 4px;border-bottom:1px solid #2a2727;text-align:right}table.per th:first-child,table.per td:first-child{text-align:left}
+footer.credit{margin-top:30px;padding:16px 0 4px;border-top:1px solid var(--line);text-align:center;color:#8d8888;font-size:13px;letter-spacing:1px}
+footer.credit span{color:#fff;font-weight:800;letter-spacing:2px}footer.credit b{color:var(--red2)}
+@media(max-width:700px){.figs{grid-template-columns:repeat(2,1fr)}}
+@page{size:A4;margin:14mm}
+@media print{body{background:#fff;color:#111}header,#setup,#work,#tools{display:none!important}main{width:100%}
+.band{background:#fff;border:2px solid #b3121c;color:#111}.band h2,.figs b{color:#111}.figs div{background:#f4f4f4}.card{background:#fff;border-color:#bbb;color:#111}
+p,small,.mute,.kv{color:#333}.tag{color:#b3121c}.court rect.bg{fill:#fff}footer.credit{color:#333}footer.credit span{color:#000}#report{margin:0}}
+</style>
+<section id="report" hidden></section>
+<footer class="credit"><span>STARK VOLLEYBALL</span>　·　Design by <b>Dennis Chung</b></footer>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const POS={OH:['主攻','攻擊 · 接發 · 彈跳'],OPP:['接應','攻擊 · 攔網 · 彈跳'],MB:['副攻','快攻 · 攔網 · 彈跳'],S:['二傳','位置穩定 · 分配'],L:['自由人','接發 · 防守']};
+const ACT={
+ serve:{k:'1',n:'發球',g:['直接得分','有威脅','一般','失誤']},
+ recv:{k:'2',n:'接發',g:['到位','可攻','勉強','失誤']},
+ set:{k:'3',n:'二傳',g:['好球','可攻','難打','失誤'],x:['4號位','3號位 / 快攻','2號位','後排','二次球']},
+ atk:{k:'4',n:'攻擊',g:['得分','被防起','被攔死','失誤'],x:['重扣','打手','吊 / 輕打','調整攻']},
+ blk:{k:'5',n:'攔網',g:['攔死','攔觸有利','攔觸無效','觸網 / 失誤']},
+ dig:{k:'6',n:'防守',g:['到位','起球可攻','起球','失誤']},
+ free:{k:'7',n:'其他觸球',g:['好','一般','差','失誤']}
+};
+const KEYS=Object.fromEntries(Object.entries(ACT).map(([a,o])=>[o.k,a]));
+const FOCUS={OH:['atk','recv','serve','dig','blk'],OPP:['atk','blk','serve','dig'],MB:['atk','blk','serve'],S:['set','serve','blk','dig'],L:['recv','dig','set']};
+const GC=['#ffffff','#ff4b55','#8a8484','#4a4545'];
+const COURT=[[0,0],[9,0],[9,18],[0,18]];
+const CAL=['近鏡頭左角','近鏡頭右角','遠端右角','遠端左角'];
+let S=null,P=null,pos='',mode='idle',draft=null,hist=[],calPts=[],hang=null,Hc=null,Hi=null,calKey='',fileObj=null,url='',tab='L';
+
+/* ---------- setup ---------- */
+for(let [k,[n,s]] of Object.entries(POS)){let b=document.createElement('button');b.innerHTML='<b>'+n+'</b><small>'+s+'</small>';b.onclick=()=>{pos=k;for(let x of $('posPick').children)x.classList.toggle('sel',x===b)};b.dataset.k=k;$('posPick').append(b)}
+if(location.protocol==='file:')$('fileWarn').hidden=false;
+$('file').onchange=e=>{fileObj=e.target.files[0]||null;$('fileName').textContent=fileObj?fileObj.name:'未選擇';if(fileObj)$('yt').value=''};
+function ytId(s){s=s.trim();let m=s.match(/(?:[?&]v=|youtu\.be\/|embed\/|shorts\/|live\/)([\w-]{11})/);if(m)return m[1];return /^[\w-]{11}$/.test(s)?s:null}
+function ytStart(s){let m=s.match(/[?&#](?:t|start)=([\dhms]+)/);if(!m)return 0;if(/^\d+$/.test(m[1]))return +m[1];let t=0;for(let [,n,u] of m[1].matchAll(/(\d+)([hms])/g))t+=n*{h:3600,m:60,s:1}[u];return t}
+$('go').onclick=async()=>{
+ let link=$('yt').value.trim(),id=link?ytId(link):null,err=s=>$('setErr').textContent=s;
+ if(link&&!id)return err('看不懂這個 YouTube 連結，請直接貼上影片網址。');
+ if(!id&&!fileObj)return err('請貼上 YouTube 連結，或選擇本機影片。');
+ if(!$('num').value.trim()&&!$('desc').value.trim())return err('請輸入球衣號碼或特徵。');
+ if(!pos)return err('請選擇崗位。');
+ err('');
+ let v=id?{kind:'yt',id,key:'yt:'+id,start:ytStart(link)}:{kind:'file',name:fileObj.name,size:fileObj.size,key:'file:'+fileObj.name+':'+fileObj.size,start:0};
+ let fresh={app:'stark-match',version:1,v,p:{num:$('num').value.trim(),desc:$('desc').value.trim(),pos,match:$('match').value.trim()},cal:null,set:1,touches:[],next:1};
+ let old=load(v.key);
+ if(old&&old.touches?.length&&confirm('找到這條片之前的記錄（#'+(old.p.num||'?')+' '+POS[old.p.pos][0]+'，'+old.touches.length+' 次觸球）。要接續嗎？\n按「取消」會用新的球員設定重新開始。'))S=old;else S=fresh;
+ await openMedia();
+};
+async function openMedia(){
+ $('setup').hidden=true;$('work').hidden=false;$('report').hidden=false;for(let id of ['exp','csv','prt'])$(id).hidden=false;
+ stageMsg('');buildPad();renderAll();
+ try{
+  P=S.v.kind==='yt'?await mountYT(S.v.id,S.v.start):await mountFile(fileObj);
+ }catch(e){
+  stageMsg(S.v.kind==='yt'?(location.protocol==='file:'?'YouTube 未能載入。由檔案直接開啟會出現「錯誤 153」，請用 http://localhost 開啟（見開始頁說明），或改用本機影片。':'YouTube 未能載入，請檢查網絡或連結。如影片不容許嵌入，請改用本機影片。'):'瀏覽器無法播放這個影片檔，請用 MP4（H.264）。');
+ }
+ document.activeElement?.blur?.();
+}
+function stageMsg(s){$('stageMsg').textContent=s;$('stageMsg').hidden=!s}
+
+/* ---------- media adapters ---------- */
+let apiP=null;
+function ytApi(){return apiP??=new Promise((ok,no)=>{if(window.YT?.Player)return ok();window.onYouTubeIframeAPIReady=ok;let s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{apiP=null;no(Error('api'))};document.head.append(s);setTimeout(()=>no(Error('timeout')),12000)})}
+const ytErr=c=>({2:'影片連結無效。',5:'播放器錯誤，請重新整理。',100:'找不到影片，可能已刪除或設為私人。',101:'影片擁有者不容許嵌入播放，請改用本機影片。',150:'影片擁有者不容許嵌入播放，請改用本機影片。',153:'YouTube 錯誤 153：請用 http://localhost 開啟本頁。'}[c]||'YouTube 播放錯誤 '+c+'。');
+async function mountYT(id,start){
+ let f=document.createElement('iframe');f.id='ytf';f.title='YouTube 比賽影片';f.allow='autoplay; encrypted-media; picture-in-picture';f.referrerPolicy='strict-origin-when-cross-origin';
+ let q=new URLSearchParams({enablejsapi:1,controls:0,disablekb:1,rel:0,playsinline:1,iv_load_policy:3,start:Math.floor(start||0)});
+ if(/^https?:$/.test(location.protocol))q.set('origin',location.origin);
+ f.src='https://www.youtube.com/embed/'+id+'?'+q;$('media').replaceChildren(f);
+ await ytApi();
+ return new Promise((ok,no)=>{
+  let tm=setTimeout(()=>no(Error('ready')),15000);
+  let yt=new YT.Player(f,{events:{onReady:()=>{clearTimeout(tm);ok({kind:'yt',time:()=>yt.getCurrentTime?.()||0,dur:()=>yt.getDuration?.()||0,seek:t=>yt.seekTo(Math.max(0,t),true),play:()=>yt.playVideo(),pause:()=>yt.pauseVideo(),playing:()=>yt.getPlayerState?.()===1,rate:r=>yt.setPlaybackRate(r)})},onError:e=>stageMsg(ytErr(e.data))}});
+ });
+}
+function mountFile(file){
+ return new Promise((ok,no)=>{
+  if(!file)return no(Error('nofile'));
+  if(url)URL.revokeObjectURL(url);
+  let v=document.createElement('video');v.playsInline=true;v.preload='auto';v.muted=false;v.src=url=URL.createObjectURL(file);$('media').replaceChildren(v);
+  v.onloadedmetadata=()=>ok({kind:'file',time:()=>v.currentTime,dur:()=>v.duration||0,seek:t=>{v.currentTime=Math.max(0,Math.min(v.duration||0,t))},play:()=>v.play().catch(()=>{}),pause:()=>v.pause(),playing:()=>!v.paused&&!v.ended,rate:r=>v.playbackRate=r});
+  v.onerror=()=>no(Error('decode'));
+ });
+}
+
+/* ---------- court geometry ---------- */
+function solveH(src,dst){
+ let A=[],b=[];
+ for(let i=0;i<4;i++){let [x,y]=src[i],[X,Y]=dst[i];A.push([x,y,1,0,0,0,-X*x,-X*y]);b.push(X);A.push([0,0,0,x,y,1,-Y*x,-Y*y]);b.push(Y)}
+ for(let c=0;c<8;c++){
+  let p=c;for(let r=c+1;r<8;r++)if(Math.abs(A[r][c])>Math.abs(A[p][c]))p=r;
+  [A[c],A[p]]=[A[p],A[c]];[b[c],b[p]]=[b[p],b[c]];
+  if(Math.abs(A[c][c])<1e-12)return null;
+  for(let r=0;r<8;r++)if(r!==c){let f=A[r][c]/A[c][c];for(let k=c;k<8;k++)A[r][k]-=f*A[c][k];b[r]-=f*b[c]}
+ }
+ return [...b.map((x,i)=>x/A[i][i]),1]
+}
+const ap=(H,[x,y])=>{let w=H[6]*x+H[7]*y+H[8];return [(H[0]*x+H[1]*y+H[2])/w,(H[3]*x+H[4]*y+H[5])/w]};
+function geo(){
+ let k=JSON.stringify(S?.cal);if(k===calKey)return;calKey=k;Hc=Hi=null;
+ if(!S?.cal)return;let img=S.cal.map(([u,v])=>[u*16,v*9]);Hc=solveH(img,COURT);Hi=solveH(COURT,img);
+}
+function convex(q){let s=0;for(let i=0;i<4;i++){let [a,b,c]=[q[i],q[(i+1)%4],q[(i+2)%4]],z=(b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0]);if(!z)return false;if(!s)s=Math.sign(z);else if(Math.sign(z)!==s)return false}return true}
+function courtPos(t){geo();if(!Hc||t.u==null)return null;let [X,Y]=ap(Hc,[t.u*16,t.v*9]);if(!isFinite(X)||!isFinite(Y))return null;let far=Y>9;if(far){X=9-X;Y=18-Y}return {x:X,d:9-Y,far}}
+function zone(p){if(!p)return '';let c=p.x<3?0:p.x<6?1:2;return (p.d<3?['4','3','2']:['5','6','1'])[c]+'號位'}
+const toImg=pt=>{let [x,y]=ap(Hi,pt);return [x*100,y*100]};
+
+/* ---------- storage ---------- */
+function save(){try{localStorage.setItem('stark-match:'+S.v.key,JSON.stringify(S))}catch{}}
+function load(k){try{let o=JSON.parse(localStorage.getItem('stark-match:'+k));return valid(o)?o:null}catch{return null}}
+function valid(o){
+ const n=x=>typeof x==='number'&&isFinite(x);
+ return o&&o.app==='stark-match'&&o.version===1&&o.v&&typeof o.v.key==='string'&&['yt','file'].includes(o.v.kind)&&o.p&&POS[o.p.pos]&&typeof o.p.num==='string'&&typeof o.p.desc==='string'
+ &&(o.cal===null||Array.isArray(o.cal)&&o.cal.length===4&&o.cal.every(p=>Array.isArray(p)&&p.length===2&&p.every(n)))&&n(o.set)&&n(o.next)
+ &&Array.isArray(o.touches)&&o.touches.every(t=>t&&n(t.t)&&ACT[t.a]&&n(t.set)&&[0,1,2,3].includes(t.g)&&(t.x==null||n(t.x))&&(t.u==null||n(t.u)&&n(t.v))&&(t.h==null||n(t.h)))
+}
+function remember(){hist.push(JSON.stringify(S.touches));if(hist.length>80)hist.shift()}
+function download(blob,name){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+const fname=ext=>'Stark-match-'+(S.p.num?'#'+S.p.num:'player')+'-'+new Date().toISOString().slice(0,10)+ext;
+$('exp').onclick=()=>download(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}),fname('.json'));
+$('imp').onchange=async e=>{
+ let f=e.target.files[0];e.target.value='';if(!f)return;
+ try{let o=JSON.parse(await f.text());if(!valid(o))throw 0;
+  if(S&&S.v.key===o.v.key){if(!confirm('用這份記錄取代目前的記錄？'))return;remember();S=o;save();renderAll();return}
+  if(o.v.kind==='yt'){S=o;save();await openMedia();return}
+  if(fileObj&&o.v.key==='file:'+fileObj.name+':'+fileObj.size){S=o;save();await openMedia();return}
+  alert('這份記錄用的是本機影片「'+o.v.name+'」。請先在開始頁選擇同一個影片檔，再讀取記錄。')
+ }catch{alert('讀取失敗：檔案不是 Stark Volleyball 比賽記錄。')}
+};
+$('csv').onclick=()=>{
+ let L=['time_s,set,action,result,extra,jump_set,u,v,court_x_m,dist_to_net_m,zone,hang_s,est_jump_cm'];
+ for(let t of S.touches){let p=courtPos(t),A=ACT[t.a];L.push([t.t.toFixed(2),t.set,A.n,A.g[t.g],A.x&&t.x!=null?A.x[t.x]:'',t.j?1:0,t.u?.toFixed(4)??'',t.v?.toFixed(4)??'',p?p.x.toFixed(2):'',p?p.d.toFixed(2):'',zone(p),t.h?.toFixed(3)??'',t.h?jumpCm(t.h).toFixed(0):''].map(x=>/[",]/.test(x)?'"'+String(x).replace(/"/g,'""')+'"':x).join(','))}
+ download(new Blob(['\uFEFF'+L.join('\r\n')],{type:'text/csv'}),fname('.csv'))
+};
+$('prt').onclick=()=>{P?.pause();window.print()};
+
+/* ---------- controls ---------- */
+const fmt=t=>{t=Math.max(0,t||0);let m=Math.floor(t/60),s=t-m*60;return m+':'+(s<10?'0':'')+s.toFixed(1)};
+const jumpCm=h=>9.81*h*h/8*100;
+function buildPad(){
+ let pad=$('pad');pad.replaceChildren();let f=FOCUS[S.p.pos];
+ for(let [a,o] of Object.entries(ACT)){let b=document.createElement('button');b.innerHTML='<b>'+o.n+'</b><small>鍵 '+o.k+'</small>';if(f.includes(a))b.className='main';b.onclick=()=>begin(a);pad.append(b)}
+ let fl=$('filter');fl.innerHTML='<option value="">全部動作</option>'+Object.entries(ACT).map(([a,o])=>'<option value="'+a+'">'+o.n+'</option>').join('');
+ $('paneK').innerHTML=[['空格','播放 / 暫停'],['1 – 7','開始記錄觸球（暫停）'],['點畫面','記錄球員雙腳位置'],['Enter','略過位置 / 附加資料'],['1 – 4','選結果（1 最好）'],['J','二傳：標記跳傳'],['← →','後退 / 前進 3 秒'],[', .','逐格後退 / 前進'],['Z','撤銷上一步'],['Esc','取消']].map(([k,s])=>'<div><span><kbd>'+k+'</kbd></span><span>'+s+'</span></div>').join('');
+}
+$('play').onclick=()=>toggle();
+const toggle=()=>{if(!P)return;P.playing()?P.pause():P.play()};
+const step=d=>{if(!P)return;P.pause();P.seek(P.time()+d)};
+$('b5').onclick=()=>step(-5);$('a5').onclick=()=>step(5);$('f1').onclick=()=>step(-1/30);$('f2').onclick=()=>step(1/30);
+$('rate').onchange=e=>{P?.rate(+e.target.value);e.target.blur()};
+$('setDn').onclick=()=>{S.set=Math.max(1,S.set-1);save();renderAll()};$('setUp').onclick=()=>{S.set=Math.min(5,S.set+1);save();renderAll()};
+$('free').onclick=()=>{let on=$('stage').classList.toggle('free');$('free').classList.toggle('sel',on);$('free').textContent=on?'鎖回標記模式':'解鎖播放器'};
+$('undo').onclick=()=>undo();$('auto').onchange=e=>e.target.blur();
+function undo(){if(mode!=='idle')return cancel();if(!hist.length)return;S.touches=JSON.parse(hist.pop());save();renderAll()}
+$('tl').onclick=e=>{if(!P)return;let r=$('tl').getBoundingClientRect();P.seek((e.clientX-r.left)/r.width*P.dur())};
+$('filter').onchange=e=>{renderList();e.target.blur()};
+for(let k of ['L','C','K'])$('tab'+k).onclick=()=>{tab=k;for(let j of ['L','C','K']){$('tab'+j).classList.toggle('sel',j===k);$('pane'+j).hidden=j!==k}};
+$('calGo').onclick=()=>{if(!P)return;cancel();P.pause();calPts=[];mode='cal';ask();draw()};
+$('calClr').onclick=()=>{if(!S.cal||confirm('清除球場校準？已記錄的位置會保留，但不會換算成米。')){S.cal=null;save();renderAll()}};
+
+/* ---------- tagging state machine ---------- */
+function begin(a){
+ if(!P||mode==='cal'||mode==='hang')return;
+ if(mode!=='idle')cancel();
+ $('stage').classList.remove('free');$('free').classList.remove('sel');$('free').textContent='解鎖播放器';
+ P.pause();draft={id:S.next++,t:P.time(),a,set:S.set,g:null};mode='loc';ask();draw()
+}
+function cancel(){draft=null;hang=null;calPts=[];mode='idle';ask();draw()}
+function grade(i){if(mode!=='grade')return;draft.g=i;if(ACT[draft.a].x){mode='extra';ask()}else commit()}
+function extra(i){if(mode!=='extra')return;if(i!=null)draft.x=i;commit()}
+function commit(){remember();S.touches.push(draft);S.touches.sort((a,b)=>a.t-b.t);draft=null;mode='idle';save();renderAll();if($('auto').checked)P.play()}
+function startHang(id){
+ let t=S.touches.find(z=>z.id===id);if(!t||!P)return;cancel();
+ P.pause();P.seek(t.t-.6);hang={id,t0:null};mode='hang';ask();
+ if(tab!=='L')$('tabL').click();window.scrollTo({top:0,behavior:'smooth'})
+}
+function hangMark(k){
+ if(mode!=='hang')return;let now=P.time();
+ if(k==='J'){hang.t0=now;ask();return}
+ if(hang.t0==null)return flash('先找起跳離地的一格按 J。');
+ let d=now-hang.t0;if(d<.2||d>1.3)return flash('滯空時間不合理（'+d.toFixed(2)+' 秒），請重新逐格核對。');
+ remember();S.touches.find(z=>z.id===hang.id).h=d;hang=null;mode='idle';save();renderAll()
+}
+let flashT=0;function flash(s){$('ask').dataset.flash=s;flashT=Date.now();ask()}
+function ask(){
+ let el=$('ask'),A=draft&&ACT[draft.a],h=[],B=(txt,fn,cls='')=>h.push(['b',txt,fn,cls]);
+ el.className=mode==='idle'?'idle':'';
+ if(mode==='idle')h.push(['t','按 1 – 7（或下方按鈕）記錄 #'+(S?.p.num||'')+' 的每次觸球。點畫面播放 / 暫停。']);
+ if(mode==='loc'){h.push(['t','① '+fmt(draft.t)+' · '+A.n+'：點選球員雙腳所在位置']);B('略過位置 Enter',()=>{mode='grade';ask()});B('取消 Esc',cancel)}
+ if(mode==='grade'){h.push(['t','② '+A.n+'結果：']);A.g.forEach((g,i)=>B((i+1)+' '+g,()=>grade(i)));if(draft.a==='set')B('J 跳傳'+(draft.j?' ✓':''),()=>{draft.j=!draft.j;ask()},draft.j?'on':'');B('取消',cancel)}
+ if(mode==='extra'){h.push(['t','③ '+(draft.a==='set'?'傳向':'攻擊方式')+'：']);A.x.forEach((x,i)=>B((i+1)+' '+x,()=>extra(i)));B('略過 Enter',()=>extra(null))}
+ if(mode==='cal'){h.push(['t','校準：點第 '+(calPts.length+1)+' 個角「'+CAL[calPts.length]+'」']);B('取消 Esc',cancel)}
+ if(mode==='hang'){h.push(['t',hang.t0==null?'量滯空：逐格（, .）找雙腳離地的第一格，按 J':'已記起跳 '+fmt(hang.t0)+'。再找雙腳著地的第一格，按 L']);B('−1 格 ,',()=>step(-1/30));B('+1 格 .',()=>step(1/30));B(hang.t0==null?'J 起跳':'L 落地',()=>hangMark(hang.t0==null?'J':'L'));B('取消 Esc',cancel)}
+ if(Date.now()-flashT<4000&&el.dataset.flash)h.push(['t','　⚠ '+el.dataset.flash]);
+ el.replaceChildren();
+ for(let [k,txt,fn,cls] of h){let n=document.createElement(k==='b'?'button':'span');n.textContent=txt;if(k==='t')n.className='q';else{n.onclick=fn;if(cls)n.className=cls}el.append(n)}
+ $('stage').classList.toggle('aim',mode==='loc'||mode==='cal');
+}
+$('ov').onclick=e=>{
+ let r=$('ov').getBoundingClientRect(),u=(e.clientX-r.left)/r.width,v=(e.clientY-r.top)/r.height;
+ if(mode==='cal'){calPts.push([u,v]);if(calPts.length===4){let q=calPts.map(([a,b])=>[a*16,b*9]);if(!convex(q)||!solveH(q,COURT)){calPts=[];flash('四個角不成四邊形，請按次序重新點。');ask();draw();return}S.cal=calPts;calPts=[];mode='idle';save();renderAll()}else ask();draw();return}
+ if(mode==='loc'){draft.u=u;draft.v=v;mode='grade';ask();draw();return}
+ if(mode==='idle')toggle();
+};
+document.addEventListener('keydown',e=>{
+ if(!S||$('work').hidden||e.ctrlKey&&e.key!=='z'||e.metaKey||e.altKey)return;
+ if(e.target.closest('input[type=text],input[type=url],textarea,select'))return;
+ let k=e.key,K=k.toUpperCase();
+ if(k==='Escape'){cancel();return}
+ if((e.ctrlKey&&k==='z')||K==='Z'&&mode==='idle'){e.preventDefault();undo();return}
+ if(k===','||k==='.'){e.preventDefault();step(k===','?-1/30:1/30);return}
+ if(mode==='hang'){if(K==='J'||K==='L')hangMark(K);return}
+ if(mode==='idle'){
+  if(k===' '){e.preventDefault();toggle();return}
+  if(k==='ArrowLeft'||k==='ArrowRight'){e.preventDefault();P&&P.seek(P.time()+(k==='ArrowLeft'?-3:3));return}
+  if(KEYS[k]){e.preventDefault();begin(KEYS[k])}
+  return
+ }
+ if(k==='Enter'){e.preventDefault();if(mode==='loc'){mode='grade';ask()}else if(mode==='extra')extra(null);return}
+ if(mode==='grade'){if(K==='J'&&draft.a==='set'){draft.j=!draft.j;ask();return}if(/^[1-4]$/.test(k))grade(+k-1);return}
+ if(mode==='extra'&&/^[1-9]$/.test(k)&&+k<=ACT[draft.a].x.length)extra(+k-1);
+});
+
+/* ---------- overlay ---------- */
+function draw(){
+ let o=$('ov'),h='',t=P?P.time():0;
+ geo();
+ let pts=mode==='cal'?calPts:S?.cal||[];
+ if(pts.length){
+  let p=pts.map(([u,v])=>[u*1600,v*900]);
+  h+='<polyline points="'+[...p,...(pts.length===4?[p[0]]:[])].map(q=>q.join(',')).join(' ')+'" fill="'+(pts.length===4?'#e3202d18':'none')+'" stroke="#e3202d" stroke-width="3"/>';
+  if(Hi&&mode!=='cal'){let a=toImg([0,9]),b=toImg([9,9]);h+='<line x1="'+a[0]*16+'" y1="'+a[1]*9+'" x2="'+b[0]*16+'" y2="'+b[1]*9+'" stroke="#fff" stroke-width="3" stroke-dasharray="10 8"/>'}
+  p.forEach(([x,y],i)=>h+='<circle cx="'+x+'" cy="'+y+'" r="10" fill="#e3202d"/><text x="'+(x+14)+'" y="'+(y-12)+'" fill="#fff" font-size="28" font-weight="700">'+(i+1)+'</text>');
+ }
+ let show=S?S.touches.filter(z=>z.u!=null&&Math.abs(z.t-t)<1.2):[];
+ if(draft?.u!=null)show=[...show,draft];
+ for(let z of show){let x=z.u*1600,y=z.v*900;h+='<circle cx="'+x+'" cy="'+y+'" r="22" fill="none" stroke="'+(z===draft?'#fff':'#ff4b55')+'" stroke-width="5"/><rect x="'+(x+26)+'" y="'+(y-44)+'" width="'+(ACT[z.a].n.length*30+24)+'" height="40" rx="6" fill="#e3202d"/><text x="'+(x+38)+'" y="'+(y-14)+'" fill="#fff" font-size="27" font-weight="700">'+ACT[z.a].n+'</text>'}
+ if(o.dataset.h!==h){o.innerHTML=h;o.dataset.h=h}
+}
+let lastRow=-1;
+setInterval(()=>{
+ if(!P||$('work').hidden)return;
+ let t=P.time(),d=P.dur();$('clock').textContent=fmt(t)+' / '+fmt(d);$('play').textContent=P.playing()?'暫停':'播放';
+ $('tl').querySelector('.now').style.left=(d?t/d*100:0)+'%';
+ draw();
+ let rows=$('rows').children,cur=-1;for(let i=0;i<rows.length;i++){let r=rows[i],on=Math.abs(+r.dataset.t-t)<1;r.classList.toggle('cur',on);if(on)cur=i}
+ if(Date.now()-flashT>4000&&$('ask').dataset.flash){$('ask').dataset.flash='';ask()}
+},120);
+
+/* ---------- list ---------- */
+function renderList(){
+ let f=$('filter').value,T=S.touches.filter(t=>!f||t.a===f),tb=$('rows');tb.replaceChildren();
+ $('count').textContent='共 '+S.touches.length+' 次觸球'+(f?' · 顯示 '+T.length:'');
+ if(!T.length){tb.innerHTML='<tr><td class="mute" style="padding:14px 4px">未有記錄。播放影片，球員觸球時按數字鍵。</td></tr>';return}
+ for(let t of T){
+  let A=ACT[t.a],p=courtPos(t),tr=document.createElement('tr');tr.dataset.t=t.t;
+  tr.innerHTML='<td><button class="t">'+fmt(t.t)+'</button></td><td class="mute">第'+t.set+'局</td><td><b>'+A.n+'</b>'+(t.j?' <small>跳傳</small>':'')+'</td><td><select aria-label="結果">'+A.g.map((g,i)=>'<option value="'+i+'"'+(i===t.g?' selected':'')+'>'+g+'</option>').join('')+'</select>'+(A.x?'<select aria-label="附加"><option value="">—</option>'+A.x.map((x,i)=>'<option value="'+i+'"'+(i===t.x?' selected':'')+'>'+x+'</option>').join('')+'</select>':'')+'</td><td class="mute">'+(p?zone(p):t.u!=null?'已點':'')+(t.h?'<br>滯空 '+t.h.toFixed(2)+'s':'')+'</td><td style="white-space:nowrap">'+(['atk','blk','serve','set'].includes(t.a)?'<button title="逐格量滯空，估算彈跳">量跳</button> ':'')+'<button aria-label="刪除">✕</button></td>';
+  let [tm]=tr.querySelectorAll('.t'),sels=tr.querySelectorAll('select'),bs=[...tr.querySelectorAll('td:last-child button')];
+  tm.onclick=()=>{P?.seek(t.t-3);P?.play()};
+  sels[0].onchange=e=>{remember();t.g=+e.target.value;save();renderAll();e.target.blur()};
+  if(sels[1])sels[1].onchange=e=>{remember();t.x=e.target.value===''?null:+e.target.value;save();renderAll();e.target.blur()};
+  if(bs.length===2)bs[0].onclick=()=>startHang(t.id);
+  bs.at(-1).onclick=()=>{remember();S.touches=S.touches.filter(z=>z!==t);save();renderAll()};
+  tb.append(tr)
+ }
+}
+function renderTimeline(){
+ let tl=$('tl'),d=P?.dur()||Math.max(60,...S.touches.map(t=>t.t+5));
+ tl.querySelectorAll('.m').forEach(m=>m.remove());
+ for(let t of S.touches){let m=document.createElement('i');m.className='m';m.style.left=(t.t/d*100)+'%';m.style.background=GC[t.g]==='#4a4545'?'#8a8484':GC[t.g];tl.append(m)}
+}
+function renderWho(){
+ $('who').innerHTML='<div class="num">'+esc(S.p.num?'#'+S.p.num:'?')+'</div><div><b>'+esc(POS[S.p.pos][0])+(S.p.desc?' · '+esc(S.p.desc):'')+'</b><small>'+esc(S.p.match||(S.v.kind==='yt'?'YouTube 影片':S.v.name))+'</small></div>';
+ $('setNo').textContent=S.set;
+ geo();$('calInfo').textContent=S.cal&&Hc?'已校準。位置會換算成場上米數，並按半場自動轉換。':'未校準：位置只記錄畫面座標，報告不會計算米數及號位。';
+}
+function renderAll(){if(!S)return;renderWho();renderList();renderTimeline();renderReport();ask();draw()}
+
+/* ---------- analysis ---------- */
+const pct=x=>isFinite(x)?Math.round(x*100)+'%':'—',f2=x=>isFinite(x)?x.toFixed(2):'—',f3=x=>isFinite(x)?(x<0?'−':'')+Math.abs(x).toFixed(3).replace(/^0/,''):'—';
+function agg(list){let c=[0,0,0,0];for(let t of list)c[t.g]++;let n=list.length;return {n,c,avg:n?(3*c[0]+2*c[1]+c[2])/n:NaN}}
+function stab(list){
+ let ps=list.map(courtPos).filter(Boolean);if(ps.length<3)return null;
+ let cx=ps.reduce((s,p)=>s+p.x,0)/ps.length,cd=ps.reduce((s,p)=>s+p.d,0)/ps.length,ds=ps.map(p=>Math.hypot(p.x-cx,p.d-cd));
+ let sd=a=>Math.sqrt(a.reduce((s,x)=>s+x*x,0)/a.length);
+ return {n:ps.length,ps,cx,cd,r:ds.reduce((s,x)=>s+x,0)/ds.length,in1:ds.filter(x=>x<=1).length/ds.length,sx:sd(ps.map(p=>p.x-cx)),sdd:sd(ps.map(p=>p.d-cd))}
+}
+function courtSVG(list,st){
+ let s='<svg class="court" viewBox="-1.6 -1.6 12.2 12.2" role="img" aria-label="半場位置圖，網在上方"><rect class="bg" x="-1.6" y="-1.6" width="12.2" height="12.2" fill="#141212"/><rect x="0" y="0" width="9" height="9" fill="#262323" stroke="#8a8484" stroke-width=".06"/><line x1="0" y1="3" x2="9" y2="3" stroke="#8a8484" stroke-width=".05" stroke-dasharray=".2 .15"/><line x1="-.6" y1="0" x2="9.6" y2="0" stroke="#fff" stroke-width=".14"/><text x="4.5" y="-.5" fill="#bbb" font-size=".5" text-anchor="middle">網</text>';
+ [['4',1.5,1.5],['3',4.5,1.5],['2',7.5,1.5],['5',1.5,6],['6',4.5,6],['1',7.5,6]].forEach(([z,x,y])=>s+='<text x="'+x+'" y="'+y+'" fill="#4a4545" font-size="1" font-weight="800" text-anchor="middle" dominant-baseline="middle">'+z+'</text>');
+ if(st)s+='<circle cx="'+st.cx+'" cy="'+st.cd+'" r="1" fill="#e3202d22" stroke="#e3202d" stroke-width=".06"/><path d="M'+(st.cx-.35)+' '+st.cd+'h.7M'+st.cx+' '+(st.cd-.35)+'v.7" stroke="#fff" stroke-width=".08"/>';
+ for(let t of list){let p=courtPos(t);if(!p)continue;s+='<circle cx="'+Math.max(-1.4,Math.min(10.4,p.x))+'" cy="'+Math.max(-1.4,Math.min(10.4,p.d))+'" r=".2" fill="'+GC[t.g]+'" stroke="#0d0c0c" stroke-width=".05"/>'}
+ return s+'</svg>'
+}
+function distBar(a,A){return '<div class="dist">'+a.c.map((c,i)=>c?'<i style="width:'+(c/a.n*100)+'%;background:'+GC[i]+'"></i>':'').join('')+'</div><div class="legend">'+A.g.map((g,i)=>'<span style="--c:'+GC[i]+'">'+g+' '+a.c[i]+'</span>').join('')+'</div>'}
+const kv=(k,v)=>'<div class="kv"><span>'+k+'</span><b>'+v+'</b></div>';
+function renderReport(){
+ let R=$('report'),T=S.touches,by=a=>T.filter(t=>t.a===a),pz=S.p.pos,sets=[...new Set(T.map(t=>t.set))].sort();
+ let atk=agg(by('atk')),rec=agg(by('recv')),dig=agg(by('dig')),setA=agg(by('set')),srv=agg(by('serve')),blk=agg(by('blk'));
+ let eff=atk.n?(atk.c[0]-atk.c[2]-atk.c[3])/atk.n:NaN;
+ let jumps=T.filter(t=>t.h),hAvg=jumps.length?jumps.reduce((s,t)=>s+t.h,0)/jumps.length:NaN,hMax=Math.max(...jumps.map(t=>t.h));
+ let st=stab(by('set')),cal=!!(S.cal&&Hc);
+ let head,figs;
+ const F=(v,l)=>[v,l];
+ if(!T.length){head='開始記錄後，這裏會按崗位自動生成報告';figs=[]}
+ else if(pz==='S'){head=st?'二傳出手散佈半徑約 '+st.r.toFixed(2)+' 米，'+pct(st.in1)+' 在 1 米範圍內':setA.n?'共 '+setA.n+' 次二傳，好球率 '+pct(setA.c[0]/setA.n):'未有二傳記錄';figs=[F(setA.n,'二傳次數'),F(setA.n?pct(setA.c[0]/setA.n):'—','好球率'),F(st?st.r.toFixed(2)+' 米':cal?'需 3 次以上':'未校準','散佈半徑'),F(setA.n?pct(by('set').filter(t=>t.j).length/setA.n):'—','跳傳比例')]}
+ else if(pz==='L'){head=rec.n?'接發平均 '+f2(rec.avg)+' 分（滿分 3），到位率 '+pct(rec.c[0]/rec.n):'未有接發記錄';figs=[F(rec.n,'接發次數'),F(f2(rec.avg),'接發平均（0–3）'),F(rec.n?pct(rec.c[0]/rec.n):'—','到位率'),F(dig.n?pct((dig.n-dig.c[3])/dig.n):'—','防守起球率')]}
+ else{head=atk.n?'攻擊效率 '+f3(eff)+'，得分率 '+pct(atk.c[0]/atk.n):'未有攻擊記錄';figs=[F(atk.n,'攻擊次數'),F(f3(eff),'攻擊效率'),F(atk.n?pct(atk.c[0]/atk.n):'—','得分率'),pz==='OH'?F(rec.n?f2(rec.avg):'—','接發平均（0–3）'):F(blk.c[0],'攔死')]}
+ let h='<div class="band"><div class="tag">STARK VOLLEYBALL　／　比賽報告　／　'+esc(POS[pz][0])+' '+esc(S.p.num?'#'+S.p.num:'')+'</div><h2>'+esc(head)+'</h2>'+(figs.length?'<div class="figs">'+figs.map(([v,l])=>'<div><b>'+esc(v)+'</b><small>'+l+'</small></div>').join('')+'</div>':'')+'<p style="margin-top:12px;font-size:13px">'+esc([S.p.desc,S.p.match].filter(Boolean).join(' · '))+(T.length?'　共 '+T.length+' 次觸球 · '+sets.length+' 局':'')+'</p></div>';
+ if(T.length){
+  let cards=[];
+  const card=(a,body)=>cards.push([a,'<div class="card"><div class="tag">'+ACT[a].n+'</div>'+body+'</div>']);
+  if(pz==='S'){
+   let L=by('set'),dist=ACT.set.x.map((_,i)=>L.filter(t=>t.x===i).length),dn=dist.reduce((s,x)=>s+x,0);
+   card('set','<h3>出手位置穩定性</h3>'+(st?courtSVG(L,st)+kv('平均離網',st.cd.toFixed(2)+' 米')+kv('平均橫向位置（左邊線起）',st.cx.toFixed(2)+' 米')+kv('散佈半徑（平均偏離）',st.r.toFixed(2)+' 米')+kv('前後 / 左右標準差',st.sdd.toFixed(2)+' / '+st.sx.toFixed(2)+' 米')+kv('1 米內比例',pct(st.in1)):'<p class="mute">'+(cal?'有位置的二傳少於 3 次。':'先到「球場校準」點四個角，之後記錄二傳時點選雙腳位置。')+'</p>')
+    +'<h3 style="margin-top:14px">傳球質素</h3>'+distBar(setA,ACT.set)
+    +'<h3 style="margin-top:14px">傳球分配</h3>'+(dn?'<div class="bars">'+ACT.set.x.map((x,i)=>'<div><span>'+x+'</span><i style="width:'+(dist[i]/Math.max(...dist)*100)+'%"></i><span>'+dist[i]+' · '+pct(dist[i]/dn)+'</span></div>').join('')+'</div>':'<p class="mute">記錄時選傳向（第 ③ 步）即可統計。</p>'));
+   if(st&&sets.length>1){let rows=sets.map(n=>{let s2=stab(L.filter(t=>t.set===n));return '<tr><td>第'+n+'局</td><td>'+L.filter(t=>t.set===n).length+'</td><td>'+(s2?s2.cd.toFixed(2):'—')+'</td><td>'+(s2?s2.r.toFixed(2):'—')+'</td></tr>'}).join('');cards.push(['set','<div class="card"><div class="tag">二傳 · 分局</div><h3>每局出手位置</h3><table class="per"><tr><th>局</th><th>次數</th><th>離網 (米)</th><th>散佈 (米)</th></tr>'+rows+'</table><p class="mute" style="font-size:12px;margin-top:8px">散佈變大通常與一傳質素、體力或輪轉有關，可點列表時間回看。</p></div>'])}
+  }
+  if(atk.n){let L=by('atk'),ty=ACT.atk.x.map((x,i)=>[x,L.filter(t=>t.x===i)]).filter(([,a])=>a.length);
+   let zs={};for(let t of L){let z=zone(courtPos(t));if(z)(zs[z]??=[]).push(t)}
+   card('atk','<h3>攻擊</h3>'+kv('次數',atk.n)+kv('得分 / 被防起 / 被攔死 / 失誤',atk.c.join(' / '))+kv('攻擊效率（得分−被攔−失誤）÷ 次數',f3(eff))+distBar(atk,ACT.atk)
+    +(ty.length?'<h3 style="margin-top:14px">攻擊方式</h3><table class="per"><tr><th>方式</th><th>次數</th><th>得分率</th><th>效率</th></tr>'+ty.map(([x,a])=>{let g=agg(a);return '<tr><td>'+x+'</td><td>'+g.n+'</td><td>'+pct(g.c[0]/g.n)+'</td><td>'+f3((g.c[0]-g.c[2]-g.c[3])/g.n)+'</td></tr>'}).join('')+'</table>':'')
+    +(Object.keys(zs).length?'<h3 style="margin-top:14px">按起跳號位</h3><table class="per"><tr><th>號位</th><th>次數</th><th>得分率</th><th>效率</th></tr>'+Object.entries(zs).sort().map(([z,a])=>{let g=agg(a);return '<tr><td>'+z+'</td><td>'+g.n+'</td><td>'+pct(g.c[0]/g.n)+'</td><td>'+f3((g.c[0]-g.c[2]-g.c[3])/g.n)+'</td></tr>'}).join('')+'</table>'+courtSVG(L):''))}
+  if(rec.n)card('recv','<h3>接發</h3>'+kv('次數',rec.n)+kv('平均（到位 3 · 可攻 2 · 勉強 1 · 失誤 0）',f2(rec.avg))+kv('到位率',pct(rec.c[0]/rec.n))+kv('可攻率（到位＋可攻）',pct((rec.c[0]+rec.c[1])/rec.n))+kv('失誤',rec.c[3])+distBar(rec,ACT.recv)+(by('recv').some(courtPos)?courtSVG(by('recv')):''));
+  if(dig.n)card('dig','<h3>防守</h3>'+kv('次數',dig.n)+kv('平均（0–3）',f2(dig.avg))+kv('起球率',pct((dig.n-dig.c[3])/dig.n))+distBar(dig,ACT.dig));
+  if(blk.n)card('blk','<h3>攔網</h3>'+kv('次數',blk.n)+kv('攔死',blk.c[0])+kv('每局攔死',f2(blk.c[0]/sets.length))+kv('有效（攔死＋攔觸有利）',pct((blk.c[0]+blk.c[1])/blk.n))+kv('觸網 / 失誤',blk.c[3])+distBar(blk,ACT.blk));
+  if(srv.n)card('serve','<h3>發球</h3>'+kv('次數',srv.n)+kv('直接得分',srv.c[0]+' · '+pct(srv.c[0]/srv.n))+kv('失誤',srv.c[3]+' · '+pct(srv.c[3]/srv.n))+distBar(srv,ACT.serve));
+  if(['OH','OPP','MB','S'].includes(pz)||jumps.length)cards.push([pz==='S'?'z':'atk','<div class="card"><div class="tag">彈跳</div><h3>滯空與跳高估算</h3>'+(jumps.length?kv('已量次數',jumps.length)+kv('平均滯空',hAvg.toFixed(2)+' 秒')+kv('平均重心升高（估算）',jumpCm(hAvg).toFixed(0)+' 厘米')+kv('最高一跳',jumpCm(hMax).toFixed(0)+' 厘米')+'<p class="mute" style="font-size:12px;margin-top:8px">按 g·t²÷8 由滯空推算，起跳和落地姿勢相同時才準。YouTube 逐格以 1/30 秒計，誤差約 ±1 格；慢鏡重播不要量。</p>':'<p class="mute">在觸球列表按「量跳」，逐格找離地和著地兩格，就會估算彈跳高度。</p>')+'</div>']);
+  let f=FOCUS[pz];cards.sort((a,b)=>(f.indexOf(a[0])+1||9)-(f.indexOf(b[0])+1||9));
+  h+='<div class="cards">'+cards.map(c=>c[1]).join('')+tipsCard({atk,eff,rec,dig,setA,srv,blk,st,jumps,hAvg,cal})+perSet(sets)+'</div>';
+ }
+ R.innerHTML=h+'<p class="mute" style="font-size:12px;margin-top:12px">所有結果按人手記錄及畫面點選估算。位置換算假設鏡頭固定、四個角點得準確；點的是雙腳所在地面。攻擊效率 =（得分 − 被攔死 − 失誤）÷ 攻擊次數。　Stark Volleyball · Design by Dennis Chung</p>';
+}
+function perSet(sets){
+ if(sets.length<2)return '';let f=FOCUS[S.p.pos].slice(0,3);
+ let rows=sets.map(n=>{let T=S.touches.filter(t=>t.set===n);return '<tr><td>第'+n+'局</td>'+f.map(a=>{let g=agg(T.filter(t=>t.a===a));return '<td>'+(g.n?g.n+(a==='atk'?' · '+f3((g.c[0]-g.c[2]-g.c[3])/g.n):' · '+pct(g.c[0]/g.n)):'—')+'</td>'}).join('')+'</tr>'}).join('');
+ return '<div class="card"><div class="tag">分局</div><h3>每局主要數據</h3><table class="per"><tr><th>局</th>'+f.map(a=>'<th>'+ACT[a].n+(a==='atk'?' · 效率':' · '+ACT[a].g[0]+'率')+'</th>').join('')+'</tr>'+rows+'</table></div>'
+}
+function tipsCard(m){
+ let pz=S.p.pos,t=[];
+ if(pz==='S'){
+  if(!m.cal)t.push('先校準球場，才可以量出手位置的穩定性。');
+  if(m.st&&m.st.r>1)t.push('出手位置平均偏離 '+m.st.r.toFixed(1)+' 米。回看偏離大的幾球，是一傳不到位，還是自己太遲走位？練習：固定目標區走位，每球先到位、再迎球。');
+  else if(m.st)t.push('出手位置集中（平均偏離 '+m.st.r.toFixed(1)+' 米），可以開始在不到位的一傳下保持同一出手點。');
+  if(m.st&&m.st.cd>1.8)t.push('平均離網 '+m.st.cd.toFixed(1)+' 米，偏後。出手點離網太遠會令快攻難以配合。');
+  let L=S.touches.filter(z=>z.a==='set'&&z.x!=null);if(L.length>=8){let c=ACT.set.x.map((_,i)=>L.filter(z=>z.x===i).length),mx=Math.max(...c);if(mx/L.length>.6)t.push('傳球有 '+pct(mx/L.length)+' 去了「'+ACT.set.x[c.indexOf(mx)]+'」，對手容易預判。試在一傳到位時多分配快攻及後排。')}
+  if(m.setA.n&&m.setA.c[3]/m.setA.n>.08)t.push('傳球失誤 '+m.setA.c[3]+' 次，回看是持球、連擊還是出界。');
+ }else if(pz==='L'){
+  if(m.rec.n>=5&&m.rec.c[0]/m.rec.n<.4)t.push('接發到位率 '+pct(m.rec.c[0]/m.rec.n)+'。回看不到位的球是在身體哪一側，練習時針對那一側接飄球。');
+  if(m.rec.n&&m.rec.c[3])t.push('接發直接失誤 '+m.rec.c[3]+' 次，回看站位與起動時機。');
+  if(m.dig.n>=5&&m.dig.c[3]/m.dig.n>.3)t.push('防守失誤偏多，留意判斷攔網後的落點及重心高低。');
+ }else{
+  if(m.atk.n>=5){let bad=(m.atk.c[2]+m.atk.c[3])/m.atk.n;if(bad>.3)t.push('被攔死及失誤合共 '+pct(bad)+'。先求打進場，面對雙人攔網多用打手及線路變化。');if(m.atk.c[2]>=3)t.push('被攔死 '+m.atk.c[2]+' 次，回看起跳前有沒有看攔網手型。')}
+  if(pz==='OH'&&m.rec.n>=5&&m.rec.c[0]/m.rec.n<.4)t.push('接發到位率 '+pct(m.rec.c[0]/m.rec.n)+'，主攻接發不到位會令自己沒時間助跑。');
+  if(pz==='MB'&&m.blk.n&&m.blk.c[3])t.push('觸網 / 攔網失誤 '+m.blk.c[3]+' 次，留意起跳前與網的距離。');
+  if(!m.jumps.length)t.push('用「量跳」量幾次重要的扣球，追蹤彈跳有沒有在後段局數下降。');
+ }
+ if(m.srv.n>=5&&m.srv.c[3]/m.srv.n>.2)t.push('發球失誤率 '+pct(m.srv.c[3]/m.srv.n)+'，比賽關鍵分可先求穩定。');
+ if(!t.length)t.push('記錄更多觸球後，會在這裏列出可以改善的地方。');
+ return '<div class="card tips"><div class="tag">下一步</div><h3>回看重點</h3>'+t.map(x=>'<p>'+esc(x)+'</p>').join('')+'</div>'
+}
+}
+</script>
+</body></html>
