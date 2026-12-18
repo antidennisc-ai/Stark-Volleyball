@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src blob: data:; img-src blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stark Volleyball ｜ 排球影片分析 ｜ Design by Dennis Chung</title>
+<title>Stark Volleyball V3 ｜ 排球訓練分析</title><meta name="author" content="Dennis Chung">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#131212;color:#f6f6f6;font:16px/1.65 system-ui,"Microsoft JhengHei",sans-serif}main{width:min(1260px,95%);margin:auto;padding-bottom:48px}header,.bar,.buttons,.meter{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 header{padding:20px 0;border-bottom:1px solid #403c3c;margin-bottom:22px}b.logo{font-size:21px;letter-spacing:1px}i,em,a{color:#ea303c;font-style:normal}i{font:bold italic 25px Arial}h1,h2,h3,p{margin:0}h1{font-size:clamp(23px,3vw,33px)}h2{font-size:23px;line-height:1.45;margin:10px 0}h3{font-size:19px;margin-bottom:8px}p{color:#d0d0d0}small,.muted,summary{color:#b7b7b7;font-size:14px}strong{color:#ededed}.buttons{justify-content:start;gap:7px}button,select,input[type=text],label.file,textarea{color:inherit;background:#2e2b2b;border:1px solid #434343;cursor:pointer;font:inherit;font-size:14px;font-weight:600;border-radius:9px;padding:9px 13px}textarea,input[type=text]{cursor:text;min-width:0;width:100%}button:hover,label.file:hover,button.sel{border-color:#eb303d;color:#eb303d}button:disabled{opacity:.4;cursor:auto}button.hot,label.hot{background:#ea2734;color:#1b1919;border-color:#ea2734}input{accent-color:#ea303c}input[type=range]{width:100%;margin:14px 0 7px;cursor:pointer}video,[hidden]{display:none!important}.grid{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(300px,1fr);gap:14px;margin-top:18px}.box{border-radius:16px;border:1px solid #3c3939;background:#201e1e;padding:20px;min-width:0}.film{overflow:hidden;padding:0;align-self:start}.ctrl{padding:10px 16px 16px}.view{background:#090808;display:grid;place-items:center}canvas{width:100%;display:block;max-height:clamp(295px,calc(100vh - 440px),620px);object-fit:contain;touch-action:manipulation}#time,.mono{font:600 15px/1.5 Consolas,monospace;font-variant-numeric:tabular-nums}#steps{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:16px 0 0}#steps button{padding:9px 1px;font-size:15px}#steps span{display:block;font:13px/1.6 Consolas,monospace}#steps button.sel{background:#353232}.tag{font-size:13px;text-transform:uppercase;letter-spacing:1.4px;color:#ea303c;font-weight:700}.callout{background:#191818;padding:15px;border-left:3px solid #ededed;margin:18px 0 12px;border-radius:0 9px 9px 0}.callout p{margin-top:5px;color:white}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px 0 0}.metrics div{border-top:1px solid #4a4a4a;padding:10px 0 4px}.metrics b{display:block;font-size:21px}.metrics small{font-size:12px}.decks{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.decks article{display:flex;flex-direction:column}.decks p{font-size:15px;margin-bottom:12px}.meter{margin-top:auto;padding-top:10px;border-top:1px solid #403c3c}.meter button{padding:6px 10px}summary{cursor:pointer;font-weight:700}details{margin:14px 0}details p{font-size:14px;margin:8px 0}section.bar{margin:22px 0 10px}#edit .buttons{margin:10px 0}#edit button{padding:7px 11px}#feedback{color:#ededed;min-height:22px}a{display:inline-block;margin:4px 12px 0 0}#msg{color:#ededed}#drills article.picked{border-color:#ea2734}#how{margin:12px 0}#title{overflow-wrap:anywhere}label{cursor:pointer}button:focus-visible{outline:2px solid #ededed}
@@ -56,81 +56,273 @@ body:not(.expert) #auto:not([hidden])~.grid canvas{max-height:clamp(275px,calc(1
 @page{size:A4;margin:15mm}
 @media print{#easy .caution5{color:#66191f!important}body.loaded:not(.expert) main>#headline{margin:0;padding-bottom:9px;border-bottom:2px solid #86131b}#easy .bar{margin-top:10px}#easy .lead5{font-weight:600}#easy #photo5{margin:0 -4px 12px}#easy .result5 small{font-size:14px}#easy .result5 small.caution5{color:#721c22!important;font-weight:400;font-size:12px}#easy .printTime5{color:#464646!important}}
 
-/* ===== Stark Volleyball theme ===== */
-:root{--red:#e3202d;--red2:#ff4b55;--ink:#0d0c0c;--card:#1b1919;--line:#2f2c2c}
-body{background:radial-gradient(1200px 500px at 85% -10%,#3a0d11 0,transparent 60%),#0d0c0c;font-family:"Inter",system-ui,"PingFang HK","Microsoft JhengHei",sans-serif}
-header{border-bottom:2px solid var(--red)}
-.brand{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
-b.logo{display:flex;align-items:center;gap:10px;font-size:22px;letter-spacing:3px;font-weight:900}
-b.logo em{color:var(--red);font-style:normal}
-.mark{display:inline-grid;place-items:center;width:34px;height:34px;background:var(--red);color:#fff;font:900 italic 22px/1 Arial,sans-serif;transform:skewX(-10deg);border-radius:4px;letter-spacing:0}
-.byline{color:#9a9696;font-size:12px;letter-spacing:1.5px;text-transform:uppercase}
-.box{background:var(--card);border-color:var(--line);border-radius:14px}
-.tag{color:var(--red2)}
-button,select,label.file,input[type=text],textarea{background:#262323;border-color:#3a3636;border-radius:8px}
-button:hover,label.file:hover,button.sel{border-color:var(--red);color:#fff;background:#3a1418}
-button.hot,label.hot,#drop label{background:var(--red)!important;border-color:var(--red)!important;color:#fff!important}
-button.hot:hover,label.hot:hover,#drop label:hover{background:var(--red2)!important}
-#bioNav .sel,#pane .sel,#seed.sel{background:var(--red);color:#fff;border-color:var(--red)}
-#steps button.sel,#clips .sel,#strip5 button.sel{background:var(--red);color:#fff;border-color:var(--red)}
-#seed{border-color:var(--red);color:var(--red2)}
-#drop{border-color:#5b1d22;background:#1a1212}
-body:not(.loaded) #drop{background:linear-gradient(120deg,#1d1314,#0f0e0e 70%);border:1px solid #4a1a1e;border-left:6px solid var(--red)}
-#drop.hover{background:#2a1316}
-#timeline{background:#2a2727}#timeline i{background:var(--red)}
-progress{accent-color:var(--red)}input{accent-color:var(--red)}
-strong,#feedback,#msg,#seedMsg{color:#fff}
-#warnBio p,#easy .caution5{color:#ff8f96}
-.callout{border-left-color:var(--red)}
-#easy{background:linear-gradient(160deg,#2a1215 0,#1b1919 42%);border-top:4px solid var(--red)}
-#easy h2{font-weight:800}
-.result5 small{color:var(--red2)}
-.next5{background:#120f0f;border-left:3px solid var(--red)}
-.bars5>div>div>div{background:#8a8484}.bars5>div+div>div>div{background:var(--red)}
-#penbar{background:var(--red);color:#fff}#penbar button{background:#0d0c0c}
-#roleBtn{background:#fff;color:#111;border-color:#fff;font-weight:700}#roleBtn:hover{background:var(--red);color:#fff;border-color:var(--red)}
-#local{color:#9a9696}
-html{background:#0d0c0c}body{min-height:100vh;background-attachment:fixed}body:not(.loaded) footer.credit{display:block}footer.credit{margin-top:34px;padding:18px 0 4px;border-top:1px solid var(--line);text-align:center;color:#8d8888;font-size:13px;letter-spacing:1px}
-footer.credit span{color:#fff;font-weight:800;letter-spacing:2px}footer.credit b{color:var(--red2)}
-.credit5{display:block;margin-top:12px;color:#7d7878;font-size:11px;letter-spacing:1px}
-#rolePick{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgba(5,4,4,.82);backdrop-filter:blur(4px);padding:16px}
-#rolePick[hidden]{display:none!important}
-#rolePick .sheet{width:min(620px,100%);background:#141212;border:1px solid #3a2023;border-top:5px solid var(--red);border-radius:16px;padding:26px}
-#rolePick h2{font-size:26px;margin:6px 0}#rolePick p{margin-bottom:16px}
-#rolePick .roles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
-#rolePick .roles button{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:20px;text-align:left;background:#1f1c1c;border:2px solid #3a3636;border-radius:12px}
-#rolePick .roles button b{font-size:22px;color:#fff}#rolePick .roles button small{color:#b9b4b4;font-weight:400;line-height:1.5}
-#rolePick .roles .ico{font-size:28px;line-height:1;color:var(--red2)}
-#rolePick .roles button:hover,#rolePick .roles button.sel{border-color:var(--red);background:#2b1316}
-@media(max-width:600px){#rolePick .roles{grid-template-columns:1fr}#rolePick .sheet{padding:20px}}
-@media print{footer.credit{border-color:#ccc;color:#333}footer.credit span{color:#000}footer.credit b{color:#b3121c}#rolePick,#roleBtn{display:none!important}.credit5{color:#555!important}}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Stark Volleyball */
+:root{color-scheme:dark;--scarlet:#e51b32;--accent:#ff5667;--paper:#f7f7f8;--muted:#b7b7bf;--panel:#171719;--edge:#303034}
+body{background:#0a0a0b;color:var(--paper);font-family:Inter,"Segoe UI","Microsoft JhengHei",system-ui,sans-serif}
+body:not(.loaded) main,main{width:min(1280px,94%);max-width:1280px;padding-bottom:22px}
+body:not(.loaded) main{width:min(1160px,93%)}header{border-color:#29292c;margin-bottom:20px;padding:19px 0;gap:16px}
+.identity,.wordmark,.signature,#local,.rubric,#upload,#switchMode,.roleName,.roleTile,.guideTitle{display:flex;align-items:center}
+.identity{gap:11px}.identity svg{width:41px;height:41px}.wordmark{gap:9px;font-size:22px;font-weight:900;font-style:italic;line-height:1.05;letter-spacing:-1px}.wordmark b{font-family:Arial Black,Arial,sans-serif;font-weight:1000}.wordmark span{color:#ff3349;font-weight:900}
+.signature{font-size:13px;gap:.33em;color:#aaaab2}.signature b{font-weight:600;color:#eee}
+#local{gap:10px;font-size:13px;letter-spacing:.1px;color:#ddd;margin-left:auto;padding-right:18px;border-right:1px solid #414144}#local span{color:#555}#local i{width:6px;height:6px;background:#ff3247;border-radius:100%;box-shadow:0 0 0 4px #f5243923}
+body:not(.loaded) #drop{display:flex;min-height:clamp(380px,50vh,490px);isolation:isolate;position:relative;overflow:hidden;padding:4.2% 4.5%;background:linear-gradient(115deg,#1f1f22 0,#111113 54%,#0e0e0f);border:1px solid #313135;border-radius:18px;cursor:default;margin:24px 0 25px}
+body:not(.loaded) #drop.hover,.loaded #drop.hover{border-color:var(--accent);outline:2px solid var(--scarlet);background-color:#381217}
+.heroCopy{flex:1;position:relative;z-index:1}.rubric{gap:9px;font:700 12px/1.5 Arial,"Microsoft JhengHei",sans-serif;letter-spacing:1.75px;color:#ddd}
+.rubric:before{content:"";width:21px;height:3px;background:#f22139;display:inline-block;transform:skewX(-25deg)}
+body:not(.loaded) #drop #prompt{margin:20px 0 16px;font-size:clamp(35px,4.4vw,60px);line-height:1.18;letter-spacing:-.05em;font-weight:900}#prompt span{color:#ff354c}
+#hint{font-size:15px;line-height:1.8;color:#c0c0c7}body:not(.loaded) #drop #upload{display:inline-flex;gap:11px;padding:14px 24px;border-radius:8px;margin:27px 0 0;line-height:1.45;font-size:16px;vertical-align:middle}#dragTip{display:inline-block;vertical-align:middle;margin:27px 0 0 17px;color:#aaaab1;font-size:14px}
+#poster{position:absolute;right:-1px;top:0;width:53%;height:100%;z-index:-1}
+#guide{margin-top:2px}.guideTitle{gap:13px;margin:0 0 12px}.guideTitle small{font-size:13px}.guideTitle .rubric{font-size:15px;color:white}
+#takes,#pickCards{display:grid;grid-template-columns:1fr 1fr;gap:16px}.roleTile{width:100%;position:relative;gap:18px;padding:20px 24px;border:1px solid #303034;border-radius:13px;background:#161618;text-align:left;font-weight:400;line-height:1.5;white-space:normal;min-width:0}.roleTile svg{width:66px;flex-shrink:0;height:66px;display:block;color:#f5f5f6}
+.roleName{flex-wrap:wrap;gap:4px 11px;font-weight:750;font-size:20px;color:#fafafa}.roleName span{font:800 italic 12px Arial;color:var(--accent);letter-spacing:1px}
+.roleCopy{display:block;font-size:14px;margin-top:5px;color:#b9b9c1}.homeHelp{font-size:13px;color:#909097;margin-top:17px}
+#roles{width:min(650px,94%);border:1px solid #444449;border-radius:18px;padding:25px 28px;background:#141416;color:white;box-shadow:0 20px 100px #000a}
+#roles::backdrop{background:rgba(0,0,0,.82);backdrop-filter:blur(7px)}
+#closeRoles{font-size:24px;line-height:1;padding:5px 10px;background:#242426}
+#roles h2{font-size:30px;margin:11px 0 2px;letter-spacing:-1px}
+#pending,.dialogHint{font-size:14px;color:#b5b5bd;overflow-wrap:anywhere}.dialogHint{margin-top:17px;font-size:13px}
+#pickCards{margin-top:22px;gap:12px}#pickCards .roleTile{flex-direction:column;align-items:flex-start;gap:14px;background:#202023;border:1px solid #39393f;padding:20px}
+#pickCards .roleTile:after{content:"↗";position:absolute;right:18px;top:16px;font-size:21px;color:#fff}
+#pickCards .roleTile:hover,#pickCards .roleTile:focus-visible{background:#321319;border-color:#fc263f;transform:translateY(-2px)}#pickCards .roleTile:disabled{opacity:.6;transform:none}
+button,select,input[type=text],label.file,textarea,#auto input,#penCancel,#penbar button{background:#252528;border:1px solid #39393d;color:white;transition:background .16s,border-color .16s,transform .16s;border-radius:7px}
+button.hot,label.hot{background:var(--scarlet);color:white;border-color:var(--scarlet)}button.hot:hover,#drop label:hover{background:#fa2941;color:white;border-color:#fa2941}
+button:hover,label.file:hover,#auto #clips button:hover{background:#333338;color:#fff;border-color:#77777e}
+button.sel,#clips .sel,#steps button.sel,#strip5 button.sel,#seed.sel,#bioNav button.sel{border-color:#f42f47;color:white;background:#42161e}
+button:focus-visible,select:focus-visible,label.file:focus-visible{outline:2px solid #ff6172;outline-offset:3px}
+[hidden]{display:none!important}input,progress{accent-color:#ec2039}
+.loaded header{gap:11px;padding:13px 0;margin-bottom:13px}.loaded .identity{margin-right:auto}.loaded .signature{display:none}
+.loaded #poster,.loaded #dragTip,.loaded #guide{display:none}
+.loaded #drop{padding:9px 14px;background:#141415;border:1px dashed #39393b;border-radius:10px}.loaded .heroCopy{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.loaded #drop #prompt{font-size:15px;margin:0}.loaded #upload{display:flex;gap:9px;margin-left:auto;padding:8px 13px}.loaded #upload svg{width:16px;height:16px}
+#switchMode{background:#2a1418;border-color:#79323c;gap:7px}#switchMode:before{content:"⇄";font-size:17px;line-height:1;color:#ff6073}
+.box,#auto,#analysis,#bioBox{background:var(--panel);border:1px solid var(--edge);border-radius:13px}.film{padding:0}.view{background:#020202}
+#auto #from{background:#111113}#status,#auto #status{color:#d1d1d7}#auto #clips{gap:7px}#clips button{color:#dcdce1}#auto #clips button.sel{color:white;background:#41151d}#auto #seed{color:var(--accent);border-color:#85303c}
+#headline{padding:3px 0}#headline #title{font-size:18px;letter-spacing:.15px}#msg{color:#c9c9cd}#msg:before{content:"";display:inline-block;margin:0 8px 2px 0;background:#ff3a4e;width:6px;height:6px;border-radius:50%}
+#time{font-family:inherit;font-weight:700;font-size:14px}#timeline{background:#35353a;height:6px}#timeline i{background:#f3253e}#how{color:#ababaf}#replay5{background:#f4f4f6;color:#131316;border-color:white}#replay5:hover{background:#ddd}
+#easy{background:#161618;border:1px solid #333338;position:relative;overflow:hidden}#easy:before{content:"";position:absolute;inset:0 0 auto;background:linear-gradient(90deg,#f3213a 0 25%,#333338 25%);height:3px}
+#easy .tag,.tag{color:#ff6475;font-size:12px;letter-spacing:.7px}#easy h2{font-size:clamp(21px,1.88vw,26px);line-height:1.3;letter-spacing:-.4px}
+#easy .lead5{color:#e6e6ea;font-size:15px}.result5{border-color:#333336}.result5 b{color:#fafafa}.result5 small,#easy .result5 small{color:#ff6879}#easy .caution5,#easy .result5 .caution5{color:#b5b5bf}
+#easy .next5,.next5,.callout{background:#202023;border-left:3px solid #ed263e;border-radius:4px 9px 9px 4px}strong,.next5 strong{color:#fff}.bars5>div>div{background:#34343a}.bars5>div>div>div{background:#bebec7}.bars5>div+div>div>div{background:#fa334a}
+small,.muted,summary,#easy .fine5{color:#acacb6}p,#easy p{color:#c6c6cd}#easy .next5 p{color:#efeff3}
+#brandFoot{display:none}.loaded #brandFoot{display:flex;justify-content:space-between;border-top:1px solid #28282b;padding-top:16px;color:#9999a1;font-size:13px}.loaded #brandFoot b{color:#fff}
+#brandFoot span{font-style:italic;letter-spacing:.05em;font-weight:750}
+.setPlot{width:100%;display:block;margin:9px 0 6px;background:#121214;border-radius:9px;border:1px solid #333337}
+#setModeHints{display:none}body.setting #setModeHints{display:block}body.setting #attackHints,body.setting #expert5{display:none}
+body.setting:not(.expert) #csv{display:inline-block!important}
+@media(max-width:970px){.loaded .wordmark{font-size:18px}.loaded #exports>*{font-size:13px;padding:7px 9px}#poster{right:-7%;width:58%}.roleTile{gap:10px;padding:15px}.roleCopy{font-size:13px}.roleTile svg{width:54px;height:54px}#hint{font-size:14px}.roleName{font-size:18px}#dragTip{font-size:13px}}
+@media(max-width:740px){header{gap:8px;padding:14px 0}.wordmark{font-size:18px;gap:6px}.identity{gap:8px}.identity svg{width:32px;height:32px}#local{display:none}.signature{font-size:12px}.loaded #exports{gap:5px}#takes{grid-template-columns:1fr;gap:9px}body:not(.loaded) #drop{margin:15px 0 18px;min-height:0;padding:clamp(175px,40vw,240px) 20px 23px}#poster{right:0;top:0;width:100%;height:clamp(170px,40vw,234px)}#eyebrow{display:none}body:not(.loaded) #drop #prompt{font-size:clamp(31px,7.7vw,40px);margin:6px 0 12px;line-height:1.22}#hint{font-size:13px}body:not(.loaded) #drop #upload{display:flex;width:100%;justify-content:center;margin-top:17px;padding:11px 15px}#dragTip{display:none}#guide .guideTitle{margin-bottom:10px}.guideTitle .rubric{font-size:14px}.homeHelp{font-size:12px}.loaded #drop #hint{display:none}.loaded #drop #prompt{font-size:13px}.loaded #upload{font-size:13px}.loaded #drop{padding:8px 10px}.loaded #brandFoot span{display:none}.loaded #brandFoot{justify-content:center}#roles{padding:19px}#roles h2{font-size:25px}#pickCards{grid-template-columns:1fr}#pickCards .roleTile{flex-direction:row;align-items:center;padding:16px 12px;gap:12px}#pickCards .roleTile:after{content:none}.roleTile svg{width:47px;height:47px}.roleName{font-size:17px}.roleName span{font-size:11px}}
+@media(max-width:424px){.signature{font-size:11px;display:block;line-height:1.25;text-align:right}.signature b{display:block}.identity svg{width:28px}.wordmark{font-size:17px}.loaded #exports>*{font-size:12px;padding:7px}.loaded #exports{flex-wrap:wrap}}
+@media print{body{background:white!important;color:black!important}header,.loaded #brandFoot,dialog,#easy:before{display:none!important}body.loaded:not(.expert) main>#headline{border-color:#e51b32}#easy .tag,#easy .result5 small,#analysis .tag{color:#be1428!important}#easy .result5 b,#easy .next5 p,#easy .next5 strong{color:black!important}#easy .next5{border:none;background:white}#easy .setPlot{max-height:104px;border:0;background:#fff}.printCredit{display:block!important;margin-top:13px;font-size:12px;color:#444;border-top:1px solid #aaa;padding-top:7px}.setPlot text{fill:black!important}.setPlot .pale{stroke:#555!important}#easy .result5{padding-top:6px;margin-top:8px}}
+.printCredit{display:none}
+
+#goReport{display:none}
+@media screen and (max-width:950px){
+#goReport{display:inline-block;color:white;border-color:#882538;background:#45141e;font-size:13px;padding:5px 11px;white-space:nowrap}
+#headline #title{flex:1 1 55%;font-size:15px!important}
+#auto #clips{max-height:unset;overflow:auto;flex-wrap:nowrap;padding-bottom:4px;scrollbar-width:thin;scrollbar-color:#444 #161618}
+#auto #clips button{flex-shrink:0}
+#easy{scroll-margin-top:10px}
+}
+@media print{
+:root,html,body,body main,#easy,#analysis{background:white!important;color:black!important;color-scheme:light!important}
+@page{margin:12mm}
+body main{width:100%;max-width:none;padding:0}
+#easy,#analysis{overflow:visible;border:0;padding:0;border-radius:0;break-inside:auto!important}
+#easy .printCredit,#analysis .printCredit{display:block!important;margin:8px 0 0;padding-top:7px;font-size:11px;line-height:1.2}
+#easy #photo5{margin:0 0 6px;display:flex;justify-content:center}
+#easy #photo5 figure{max-width:46%;margin:6px 3px}
+#easy #photo5 img{object-fit:contain;max-height:152px}
+#easy .setPlot{height:82px;width:100%;margin:6px 0}
+#easy h2{font-size:22px;margin:8px 0 3px}
+#easy .result5 b{font-size:16px;margin:1px 0}
+#easy .result5{margin-top:6px;padding-top:5px;border-color:#bbb}
+#easy .next5{margin:7px 0 0}
+#easy p,#easy .lead5,#easy .printTime5 p{font-size:13px;line-height:1.43}
+#easy .fine5{margin-top:6px;font-size:11px}
+#easy .printTime5{margin-top:8px;padding-top:6px;line-height:1.4;font-size:12px}
+#easy .bar button{display:none}
+#easy .tag,#easy .result5 small{font-size:12px}
+#easy .setPlot .pale{stroke:#666!important}
+#easy .next5 strong{font-size:14px}
+#headline #title{font-size:16px!important}
+}
+
+.motion{stroke:#ff3047;stroke-width:2.5}
+#roleBtn{background:#38181e;border-color:#aa3342}#paper3,#jobStatus,#toast3[hidden],#goReport{display:none}
+#clubBtn{color:#fff;font-weight:700}.longOpt{display:flex;gap:8px;margin:15px 0 0;align-items:center;font-size:14px;color:#ddd}
+#jobnav{margin:7px 0 10px}#jobnav button,#jobnav select,#exports>*,#clubBtn,#recordBox button,#roleBtn{font-size:13px;padding:8px 11px}#jobPick{min-width:145px;max-width:min(49vw,410px);text-overflow:ellipsis}
+.loaded header{margin-bottom:9px}.loaded #drop{padding:6px 12px}.loaded #upload{padding:6px 12px}.loaded .grid>div:first-child{position:static}
+#auto .weak {color:#aaaab4}#auto button.weak:not(.sel){background:transparent;border-color:#343438}#auto #clips{max-height:92px}
+#auto #clips button{font-size:12px}
+#recordBox{padding:12px 17px}#recordBox .buttons{margin:7px 0}#recordBox small{font-size:12px}
+input[type=date],input[type=number]{border:1px solid #444;background:#242427;color:#fff;border-radius:7px;padding:9px 11px;font-size:14px;min-width:0}
+#recordBox select{padding:8px 10px;max-width:100%}
+#easy .evidence{display:flex;flex-wrap:wrap;gap:5px;margin:11px 0 12px}#easy .evidence span,.grade3{display:inline-block;color:#d9d9df;border:1px solid #424248;background:#202023;font-weight:500;padding:2px 7px;font-size:12px;border-radius:5px;line-height:1.4}
+#easy .grade3{float:right;font-size:11px;border:none;background:#2b2b30}
+#easy .mini3{margin:9px 0;padding:10px 11px;border:1px solid #333337;border-radius:8px}#easy .mini3 summary{color:#ddd;font-size:14px}.mini3 b{color:white}.mini3 canvas{height:auto;margin:8px auto;max-width:380px}#easy .focus3 button{font-size:13px;padding:6px 10px}
+#easy .speedPlot{height:101px;margin-top:8px}#guideGround{background:#cb152b;display:flex;align-items:center;justify-content:space-between;padding:10px}
+#club,#dual{width:min(990px,96vw);height:auto;max-height:92dvh;overflow:auto;overscroll-behavior:contain;padding:26px;background:#131315;color:#fafafa;border-radius:16px;border:1px solid #414142}
+#club::backdrop,#dual::backdrop{background:#050506cf;backdrop-filter:blur(6px)}
+dialog :is(h3,h2){margin:16px 0 9px}dialog p{font-size:14px}dialog .buttons{margin:14px 0}dialog .backup{padding-top:12px;margin-top:19px;border-top:1px solid #333}dialog small{font-size:13px}dialog .tGrid,#paper3 .tGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 7px}
+.tGrid>div{background:#202023;border:1px solid #323239;border-radius:10px;padding:14px}.tGrid b{display:block;font-size:22px;line-height:1.3;margin-top:4px}
+#clubnav{border-bottom:1px solid #363639;padding-bottom:14px}
+.wrap3{width:100%;overflow:auto;margin:15px 0}.wrap3 table{border-collapse:collapse;min-width:100%;font-size:14px;text-align:left}.wrap3 th,.wrap3 td{padding:11px 9px;border-bottom:1px solid #353539;white-space:nowrap}.wrap3 th{color:#b9b9c5;font-size:13px;background:#1c1c20}td input{width:19px;height:19px}td button{padding:6px 9px;margin-right:4px}td select{padding:7px 9px;max-width:170px}.fields{display:grid;gap:9px;grid-template-columns:1.4fr .7fr 1.1fr 1fr 1fr;margin:12px 0}.fields label{font-size:13px;color:#ccc}.fields input,.fields select{display:block;padding:10px;width:100%;margin-top:6px}.hbar{display:grid;grid-template-columns:110px 1fr 80px;gap:12px;align-items:center;margin:12px 0;font-size:14px}.hbar>div{background:#25252a;border-radius:6px;overflow:hidden}.hbar>div>div{height:9px;background:#fc3145}
+#dualGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}#dualGrid>div{min-width:0}#dualGrid small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+#dualGrid video{display:block!important;width:100%;aspect-ratio:4/3;object-fit:contain;background:#050508;margin-top:6px;border:1px solid #38383c;border-radius:8px}
+#toast3{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;z-index:100;padding:12px 17px;background:#fafafa;color:#151518;border-radius:11px;box-shadow:0 4px 26px #0008;font-size:14px;pointer-events:none}
+@media screen and (min-width:951px){body.loaded .grid>div:first-child .film{position:sticky;top:4px;z-index:1}body.loaded .grid>div:first-child{align-self:start;position:sticky;top:3px}body.loaded .grid>div:first-child .film{position:static}body.loaded #auto:not([hidden])~.grid canvas#c{max-height:clamp(320px,calc(100vh - 480px),610px)}}
+@media screen and (max-width:950px){
+#jobnav .bar{gap:7px}#jobnav .buttons,#exports{max-width:100%;flex-wrap:nowrap;overflow:auto;white-space:nowrap;scrollbar-width:none;padding:1px 0}
+#jobnav .buttons{width:100%}#jobPick{max-width:74vw;flex:1}#jobnav #jobCount{font-size:12px}
+#jobnav button,#jobnav select,#exports>*,#clubBtn,#roleBtn,#recordBox button{font-size:12px;padding:7px 9px}
+#jobnav #reportJump{margin-left:auto}#easy{scroll-margin-top:9px}#goReport{display:none!important}
+#club,#dual{padding:15px}dialog .tGrid,.fields{grid-template-columns:repeat(2,1fr);gap:7px}
+.tGrid>div{padding:10px}.tGrid b{font-size:18px}.wrap3 th,.wrap3 td{padding:8px 6px;font-size:13px}
+dialog .buttons{gap:6px}dialog .buttons button,#clubnav button{padding:7px 9px;font-size:13px}
+#clubnav{flex-wrap:nowrap;overflow:auto;white-space:nowrap}#clubnav button{flex:1}
+#recordBox{padding:9px 11px}
+.loaded #drop{display:none}.loaded #drop.hover{display:block}.loaded header{gap:6px}
+.loaded header .identity{order:0}.loaded header #exports{order:4;flex:1 1 100%}.loaded header #clubBtn{order:2}
+.loaded .wordmark{font-size:16px}.loaded .identity svg{height:25px}
+#auto .bar b{display:none}#auto #status{font-size:12px}#auto .bar{float:right;margin-left:6px}#auto{padding:8px 10px}#auto #clips{clear:both;padding-top:5px}
+#auto #clips button{padding:5px 7px}#auto button{font-size:12px;padding:4px 7px}
+#jobnav #mobileFile{display:block;margin-left:auto}
+.film .buttons{gap:5px}.film button,.film select{font-size:12px;padding:7px 8px}#strip5 button{font-size:12px}#strip5 span{font-size:11px}
+#headline{padding:0}#headline #title{font-size:14px!important}#msg{display:none}.loaded #how{font-size:12px}
+.loaded .grid{gap:9px;margin-top:6px;display:flex;flex-direction:column}.loaded .grid>*{width:100%;min-width:0}.loaded .grid>div:first-child{display:contents}.film{order:0;width:100%}#easy,#bioBox{order:1}#recordBox{order:2;width:100%}#how{order:3}
+}
+#mobileFile{display:none}
+@media screen and (max-width:530px){body:not(.loaded) header{gap:7px}body:not(.loaded) #clubBtn{margin-left:auto;font-size:11px;padding:6px}body:not(.loaded) .signature{display:flex;width:100%;justify-content:flex-end;margin-top:-3px}#jobnav .buttons{gap:5px}#jobnav button{padding:7px;font-size:12px}.loaded header .identity{flex:1 1 100%}.loaded header #exports{flex:1 1 100%}.loaded header{padding:8px 0}#jobnav #jobCount{display:none}#jobPick{max-width:calc(100% - 84px)}#recordBox select{max-width:46%}#how{margin:1px}#clubnav{display:grid;grid-template-columns:1fr 1fr}.loaded header #clubBtn{margin-left:auto}#jobnav .buttons:nth-child(2) button{flex:1}#time{font-size:12px}#auto .bar{float:none}#auto #clips{margin-top:1px}#auto .bar{margin-bottom:3px}#headline{display:none}}
+@media print{
+#club,#dual,#toast3,#roles,#recordBox,#guideGround,.focus3,.mini3,.speedPlot,#goReport,.grade3,.loaded #brandFoot{display:none!important}
+#easy .evidence span{color:#333;background:white;border-color:#aaa;font-size:10px}
+#easy .evidence{margin:4px 0}
+#easy .next5,#easy .result5,#easy .printTime5{break-inside:avoid}
+#easy h2{font-size:21px}#easy .result5 b{font-size:15px}#easy .result5 small{font-size:12px}#easy .result5{padding-top:4px;margin-top:4px}#easy .credit5{font-size:11px;color:#444}
+#easy #photo5 img{max-height:132px}#easy .fine5{color:#333}
+body.printingTeam main{display:none!important}body.printingTeam #paper3{display:block!important;color:#111}#paper3 *{color:#17171a;background:white}#paper3 .wrap3{overflow:visible}#paper3 table{font-size:12px}#paper3 tr,#paper3 .next5{break-inside:avoid}#paper3 h3{margin-top:18px}
+}
+
 </style>
 <main>
-<header><div class="brand"><b class="logo"><span class="mark">S</span>STARK <em>VOLLEYBALL</em></b><small class="byline">Design by Dennis Chung</small></div><button id="roleBtn" hidden>分析對象：攻擊手</button><a href="Stark_Volleyball_Match.html" style="font-weight:700;margin:0">比賽分析 →</a><div class="buttons" id="exports" hidden><button id="expert5">進階分析與修正</button><button id="save">匯出記錄</button><label class="file">讀取記錄<input type="file" id="restore" accept=".json" hidden></label><button id="csv">下載 CSV</button></div><small id="local">●　離線運行　／　影片留在你的裝置</small></header>
-<div id="drop"><div><div class="tag" id="eyebrow">TEAM VIDEO REVIEW</div><b id="prompt">放入影片，看懂這一球</b><small id="hint">先選擇分析攻擊手或二傳手，系統自動標記關鍵動作並生成報告。<br>首輪分析前 60 秒，影片只留在本機。<br>建議使用電腦版 Chrome 或 Edge，選用 H.264 MP4。</small></div><label class="file hot">選擇本機影片<input id="open" type="file" accept="video/*,.mp4,.mov,.m4v,.webm" hidden></label>
-<svg id="court" aria-hidden="true" viewBox="0 0 460 278" fill="none">
-<g stroke="#5f5f5f" stroke-width="1.4"><path d="M11 232 137 131H366L448 232Z" fill="#292626"/><path d="M49 202H423M103 158H388M221 131 206 232"/><path d="M73 178H405V106H73Z" fill="url(#net)"/><path d="M73 106H405" stroke="#b0b0b0" stroke-width="3"/><path d="M73 185V97M405 185V97" stroke="#888888" stroke-width="5"/></g>
-<defs><pattern id="net" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0V12" stroke="#595959"/></pattern></defs>
-<path d="M105 144Q208 -57 339 102" stroke="#ea303c" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 10"/><circle cx="105" cy="144" r="6" fill="#ea303c"/><path d="M340 103L376 204" stroke="#ededed" stroke-width="3"/><ellipse cx="376" cy="205" rx="15" ry="6" fill="#ededed" opacity=".4"/><circle cx="340" cy="103" r="18" fill="#ededed"/><path d="M327 91Q339 97 340 104Q348 103 356 95M340 104Q332 115 335 120M323 106Q333 103 338 95M347 120Q342 110 342 104" stroke="#862228" stroke-width="1.7"/></svg></div>
-<div id="guide" class="decks">
-<article class="box"><div class="tag">01　／　選對象</div><h2>攻擊手還是二傳手？</h2><p>開始分析前先選對象。攻擊手看助跑、起跳和擊球；二傳手看出手、弧度和跳傳時機。</p></article>
-<article class="box"><div class="tag">02　／　自動找球</div><h2>自動找出關鍵片段</h2><p>尋找排球球路及網前起跳的球員。固定鏡頭、拍齊全身，效果較好。點一下時間就能慢放回看。</p></article>
-<article class="box"><div class="tag">03　／　看結果</div><h2>一頁看懂這一球</h2><p>自動比較起跳、身體最高點、擊球或出手時間。結果可存成 PDF，拍不到的部分會註明。</p></article></div>
+<header>
+<div class="identity"><svg aria-hidden="true" viewBox="0 0 54 52" width="48" height="48"><path fill="#fa2035" d="M12 3H53L43 15H19L6 29H0L4 13ZM5 36H32L47 20H53L48 38L38 48H0Z"/><path fill="#fff" d="M26 18H47L26 33H8Z"/></svg><div class="wordmark"><b>STARK</b><span>VOLLEYBALL</span></div></div>
+<div class="buttons" id="exports" hidden><button id="roleBtn"></button><button id="expert5">進階分析與修正</button><button id="save">匯出記錄</button><label class="file">讀取記錄<input type="file" id="restore" accept=".json" hidden></label><button id="csv">下載 CSV</button></div>
+<button id="clubBtn">球隊中心</button><div id="local"><i></i>本機分析<span> / </span>影片不會上傳</div>
+<div class="signature">Design by <b>Dennis Chung</b></div></header>
+<div id="drop">
+<div class="heroCopy"><div id="eyebrow" class="rubric">STARK V3　/　VIDEO ANALYSIS</div>
+<b id="prompt">這一球，<br>你想看<span>哪個位置？</span></b>
+<small id="hint">一次加入多段影片，選擇攻擊手或二傳手。<br>系統會自動標記關鍵動作，生成這一球的分析報告。</small>
+<label class="file hot" tabindex="0" id="upload" role="button"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 16V3M6 9l6-6 6 6M3 15v6h18v-6"/></svg><span id="openText">選擇影片 · 可多選</span><input id="open" multiple type="file" accept="video/*,.mp4,.mov,.m4v,.webm" hidden></label><span id="dragTip">或直接把影片拖到這裏</span></div>
+<svg id="poster" aria-hidden="true" viewBox="0 0 590 480" fill="none">
+<defs>
+<linearGradient id="flash" x1="0" y1="1" x2=".9" y2="0"><stop stop-color="#9d0014"/><stop offset=".62" stop-color="#f5132b"/><stop offset="1" stop-color="#ff3345"/></linearGradient>
+<radialGradient id="shell" cx=".31" cy=".22" r=".8"><stop stop-color="white"/><stop offset=".65" stop-color="#f4f4f4"/><stop offset=".89" stop-color="#b6b6ba"/><stop offset="1" stop-color="#737378"/></radialGradient>
+<radialGradient id="panel" cx=".3" cy=".2" r=".82"><stop stop-color="#ff5660"/><stop offset=".58" stop-color="#f31b34"/><stop offset=".85" stop-color="#c10018"/><stop offset="1" stop-color="#67000c"/></radialGradient>
+<pattern id="halftone" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(25)"><circle cx="2.5" cy="2.5" r="1.35" fill="#050505"/></pattern>
+<pattern id="leather" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="1" cy="1" r=".77" fill="black"/></pattern>
+<clipPath id="cut"><circle r="152"/></clipPath>
+<g id="seam"><path d="M-18 2Q66 -19 115 -110M-18 2Q-37 81 48 150M-18 2Q-65 -58 -151 -57" stroke="#151517" stroke-width="4.5" stroke-linecap="round"/>
+<path d="M-70 -41Q-2 -85 30 -159M-117 -57Q-47 -114 -43 -159M-3 62Q104 38 153 -57M27 125Q117 87 161 9M-51 -25Q-101 61 -30 158M-108 -50Q-141 49 -111 113" stroke="#18181a" stroke-width="3.2"/></g>
+</defs>
+<path d="M0 465L355 0H590V260L402 480H80Z" fill="url(#flash)"/>
+<path d="M82 480L550 -10H657L305 480Z" fill="url(#halftone)" opacity=".44"/>
+<path d="M-8 422L397 4L169 294ZM95 475L562 0L266 353Z" fill="#141416"/>
+<path d="M-6 465L260 217L96 394ZM-4 355L363 37L142 259Z" fill="#fa2239"/>
+<path d="M55 480L316 270L93 480ZM161 474L439 238L226 480Z" fill="#fbfbfb"/>
+<path d="M339 486L590 186V480ZM248 480L568 209L298 480Z" fill="#101012"/>
+<g opacity=".35" stroke="#fff"><path d="M60 309L332 25M19 421L280 159M208 480L582 106M359 478L577 263"/><circle cx="346" cy="209" r="182" stroke-dasharray="4 6"/></g>
+<g transform="translate(349 211) rotate(-16)">
+<circle r="161" fill="#0a0a0c" transform="translate(-5 9)"/><circle r="156" fill="#111113"/><circle r="152" fill="url(#shell)"/>
+<g clip-path="url(#cut)">
+<path d="M-117 -57Q-47 -114 -43 -159L30 -159Q-2 -85 -70 -41Z M-3 62Q104 38 153 -57L169 9Q117 87 27 125Q7 98 -3 62Z M-51 -25Q-101 61 -30 158L-111 113Q-141 49 -108 -50Z" fill="url(#panel)"/>
+<path d="M115 -110Q66 -19 -18 2Q-26 31 -3 62Q104 38 153 -57Z M-151 -57Q-130 -57 -108 -50Q-141 49 -111 113L-181 59Z" fill="#151519"/>
+<circle r="152" fill="url(#leather)" opacity=".2"/><use href="#seam"/><circle r="150" stroke="#080809" stroke-width="3"/></g></g>
+<path d="M410 431H533M533 431V379" stroke="#e72135" stroke-width="2"/><path d="M82 128h28M96 114v28M503 37h24M515 25v24" stroke="white" stroke-width="2"/>
+<text x="523" y="417" text-anchor="end" fill="white" font-family="Arial" font-size="12" font-weight="700" letter-spacing="3">FRAME BY FRAME</text>
+</svg></div>
+<div id="guide"><div class="guideTitle"><span class="rubric">分析位置</span><small>先放入影片，再選位置</small></div><div id="takes"></div>
+<div class="homeHelp">建議使用電腦版 Chrome 或 Edge，選用原速 H.264 MP4。首次掃描前 60 秒，可再選擇掃描全片。</div></div>
+<dialog id="roles" aria-labelledby="roleTitle">
+<div class="bar"><small class="rubric">STARK　/　選擇位置</small><button id="closeRoles" aria-label="取消">×</button></div>
+<h2 id="roleTitle">這次要分析誰？</h2><div id="pending"></div>
+<label class="longOpt"><input type="checkbox" id="long3"> 掃描全片（預設每段前 60 秒）</label><div id="pickCards"></div><div class="dialogHint">選好位置後才會開始分析，影片只會在本機處理。</div>
+</dialog>
+<section id="jobnav" hidden><div class="bar"><div class="buttons"><select id="jobPick" aria-label="選擇影片"></select><button id="mobileFile" onclick="document.getElementById('open').click()">換影片</button><small id="jobCount"></small></div><div class="buttons"><button id="roleTop">精華列表</button><button id="duo">雙片同步</button><button id="cardBtn">分享圖卡</button><button class="hot" id="reportJump">看報告 ↓</button></div></div><div id="jobStatus" role="status"></div></section>
+
+
+
+
+
+
+
+
+
+
 
 
 <div id="auto" class="box" hidden><div class="bar"><b>本機分析</b><div class="buttons"><small id="fromWrap">從第 <input type="number" id="from" min="0" step=".1" value="0"> 秒起</small><button id="scan">掃描 60 秒</button><button id="fullscan">掃描全片</button><button id="near">從前 3 秒掃描</button><button id="seed">點球追蹤</button><button id="stop" hidden>停止</button></div></div><progress id="bar" max="1" value="0" hidden></progress><small id="status" role="status"></small><small id="seedMsg" role="status"></small><div class="buttons" id="clips"></div></div>
-<div class="bar" id="headline"><h1 id="title"></h1><small id="msg"></small></div>
+<div class="bar" id="headline"><h1 id="title"></h1><small id="msg"></small><button id="goReport">看報告 ↓</button></div>
 <video muted playsinline preload="auto" id="v"></video>
 <div class="grid">
-<div><div class="box film"><div id="penbar" hidden><span id="penlabel"></span><button id="penCancel">停止點選</button></div>
+<div><div class="box film"><div id="penbar" hidden><span id="penlabel"></span><button id="penCancel">停止點選</button></div><div id="guideGround" hidden><span id="groundText"></span><button id="cancelGround">取消</button></div>
 <div class="view"><canvas id="c" width="1152" height="648" aria-label="原片及時間同步標記"></canvas></div>
 <div class="ctrl">
-<div class="bar"><span id="time">0.00 s</span><div class="buttons"><button id="replay5">慢放這球</button><button id="zoom">全場</button><button id="show">隱藏標記</button><button id="shot">存圖</button><button id="movie">匯出慢鏡</button></div></div>
+<div class="bar"><span id="time">0.00 s</span><div class="buttons"><button id="replay5">慢放這球</button><button id="zoom">全場</button><button id="show">隱藏標記</button><button id="poseSwitch">隱藏骨架</button><button id="shot">存圖</button><button id="movie">匯出慢鏡</button></div></div>
 <div id="timeline" title="已記錄的球路區間"></div><input type="range" min="0" max="12.11" step=".001" id="scrub" value="0" aria-label="播放時間">
 <div class="bar"><div class="buttons"><button id="play" class="hot">播放</button><button id="back">−1 格</button><button id="next">+1 格</button><select id="fps" aria-label="逐格步長"><option value="30">30 fps</option><option value="60">60 fps</option><option value="25">25 fps</option><option value="50">50 fps</option><option value="24">24 fps</option></select><select id="speed" aria-label="播放速度"><option value=".125">0.125×</option><option selected value=".25">0.25×</option><option value=".5">0.5×</option><option value="1">1×</option></select></div><div class="buttons"><button id="loop">循環這球</button><button id="all">從頭看</button></div></div>
 <div id="steps"></div><div id="strip5"></div>
 </div></div>
-<small id="how" style="display:block"></small>
+<small id="how" style="display:block"></small><section class="box" id="recordBox"><div class="bar"><b>本球歸檔</b><button id="newPlayer">＋ 球員</button></div><div class="buttons"><select id="athlete" aria-label="本球球員"></select><select id="kind3" aria-label="球種"></select><input id="day3" aria-label="訓練日期" type="date"><button id="addResult" class="hot">存入紀錄</button></div><details class="mini3"><summary>原片已是慢動作？</summary><label>影片放慢了多少倍　<input type="number" min="1" max="16" step="0.25" id="slowFactor" style="max-width:85px" value="1"></label><p>原速填 1。若這球已用四分之一速度拍成影片，填 4。這裡只調整本球報告時間，播放器速度不會改變分析。</p></details><small id="linked"></small></section>
+
 </div>
 <section class="box" id="easy" aria-live="polite"></section><div class="box" id="bioBox"><div id="bioNav"></div><div id="pane"></div><div id="classic">
 <div class="tag" id="phase"></div><h2 id="cue"></h2><p id="look"></p><div class="callout"><strong id="tiptitle">下一球試試</strong><p id="tip"></p></div><p id="limit" class="muted"></p>
@@ -152,12 +344,22 @@ footer.credit span{color:#fff;font-weight:800;letter-spacing:2px}footer.credit b
 <section id="drillTitle" class="bar"><h2>場上練習</h2><small>先選一項 · 練習量按體力調整 · 下次同角度拍 5 球</small></section>
 <div class="decks" id="drills"></div>
 <details class="box"><summary>離線分析、拍攝與匯出說明</summary><p>後方固定鏡頭，保留攻手起步、二傳、網帶、攔網手、雙腳及落地後兩秒。另用側面鏡頭拍攝擊球肩、球和網的位置。盡量使用原速 60 fps 或以上，保留原始檔案。</p><p>球路末段附近若出現明顯上升及下降，會追蹤身體並估計最高點，再找腳底離開與返回地面的時間。三步依據移動輪廓與腳部停留位置估算，兩段間隔代表三次踏地之間的時間。移動快慢另按離地前約 0.6 秒分成三段，比較身體在畫面左右方向移動的距離。直向鏡頭跑、多人重疊或搖鏡會影響結果。</p><p>報告中的「接近」指擊球與身體最高點的影片時間相差不超過 0.1 秒。這是回看片段的提示。身體最高點不代表指尖最高點。影片以原速拍攝為佳，腳步估計可能相差數格。若只看到局部球路，會保留看得見的片段。進階頁可按需要補充擺臂、轉體、手腕、攔網及高度資料。</p>
-<p>每秒取樣約 15 次，尋找黃球、暗黃色球及連續移動的物件。球路依連續性與位移排序，最多列出 160 段。相隔超過 0.24 秒的球點會斷開。離開畫面再出現的兩段可能屬於同一次傳球，請按原片核對。看不到的時間不會補畫球路。點球追蹤也會參照點選處的顏色。</p><p>首輪自動掃描 60 秒，長片可指定起點或按「掃描全片」。傳球也可能入選。相機移動、遮擋、球色及光線會影響結果。系統不讀球衣號碼，不估算真實跳高或作賽事判決。步長預設 30 fps，請按原片調整。</p><p>二傳手模式：把每段球路的起點視為出手時刻，按球升至最高點的時間估算弧度，並在出手點下方尋找起跳及身體最高點，判斷是否跳傳及出手時機。進階分析頁的分頁仍以攻擊手動作為主。</p><p>每次匯出只包含當前一球。把此 HTML 傳給隊友即可各自開片。如果要共同檢視標記，須另分享原片及 JSON。</p><p>匯出慢鏡會用 0.5 倍速錄下標記畫面，按瀏覽器支援輸出無聲 MP4 或 WebM，錄影時保持分頁在前景。</p></details>
-<footer class="credit"><span>STARK VOLLEYBALL</span>　·　Design by <b>Dennis Chung</b></footer>
+<p>每秒取樣約 15 次，尋找黃球、暗黃色球及連續移動的物件。球路依連續性與位移排序，最多列出 160 段。相隔超過 0.24 秒的球點會斷開。離開畫面再出現的兩段可能屬於同一次傳球，請按原片核對。看不到的時間不會補畫球路。點球追蹤也會參照點選處的顏色。</p><p>首輪自動掃描 60 秒，長片可指定起點或按「掃描全片」。傳球也可能入選。相機移動、遮擋、球色及光線會影響結果。系統不讀球衣號碼，不估算真實跳高或作賽事判決。步長預設 30 fps，請按原片調整。</p><p>分析按球的升降、來球轉折及附近的跳躍動作篩選片段。骨架以跨幀輪廓和關節長度限制擬合，顯示的是二維估算，不辨識球衣號碼。清晰表示有連續球點，不保證動作分類正確。弧度按出手至到頂的時間分組。</p><p>雙片以擊球或出手為零點。可逐格微調。精華會自動界定播放範圍，匯出慢鏡時保持分頁在前景。記錄檔保留目前影片的兩個位置及修正，需配合同一原片開啟。球隊備份只含檔案資料與已歸檔的訓練結果。分享圖卡含影片截圖和已選球員的名稱。</p></details>
+<div id="brandFoot"><span>STARK VOLLEYBALL　V3</span><div>Design by <b>Dennis Chung</b></div></div>
 </main>
-<div id="rolePick" hidden role="dialog" aria-modal="true" aria-labelledby="roleTitle"><div class="sheet"><div class="tag">開始分析前</div><h2 id="roleTitle">這段影片想分析誰？</h2><p>選好之後才會開始掃描，報告和練習建議會按你的選擇調整。</p>
-<div class="roles"><button data-role="attack"><span class="ico">⟋</span><b>攻擊手</b><small>助跑三步節奏 · 起跳時機 · 擊球是否在最高點</small></button><button data-role="setter"><span class="ico">⌒</span><b>二傳手</b><small>出手時刻 · 傳球弧度與方向 · 跳傳是否在最高點出手</small></button></div>
-<small class="muted">之後可按上方「分析對象」切換，切換會重新掃描。</small></div></div>
+<dialog id="club"><div class="bar"><div class="rubric">STARK　 /　TEAM STUDIO</div><button data-close="club">關閉 ×</button></div>
+<nav class="buttons" id="clubnav"><button data-panel="session">本次精華</button><button data-panel="players">球員檔案</button><button data-panel="trends">進步趨勢</button><button data-panel="squad">球隊報告</button></nav>
+<section id="session"><div class="bar"><h2>本次分析</h2><button id="reelBtn">匯出精華合輯</button><button id="batchSave">儲存這個位置的全部精華</button></div><p>紅圈是估計觸球位置。請看縮圖核對球員，遇到多人重疊可播放確認。勾選兩球可同步比較。</p><p id="reelState" role="status" hidden></p><div id="roll"></div></section>
+<section id="players" hidden><h2>球員檔案</h2><p>記錄按球員和位置分開保存。姓名與號碼由你指定，影片不會存入檔案。</p><form id="personForm"><div class="fields"><label>球員名稱<input required id="pName" type="text" maxlength="32" placeholder="姓名或暱稱"></label><label>球衣號碼<input type="text" id="pNo" maxlength="3" pattern="[0-9]{0,3}"></label><label>身高（厘米）<input id="pHeight" type="number" min="50" max="270" step="0.1"></label><label>位置<select id="pSpot"><option>主攻</option><option>接應</option><option>副攻</option><option>二傳</option><option>自由人</option><option>其他</option></select></label><label>慣用手<select id="pArm"><option>右手</option><option>左手</option><option>雙手</option><option>未設定</option></select></label></div><div class="buttons"><button class="hot" id="pSave">加入球員</button><button type="button" id="pReset">清空表格</button></div></form><div id="roster"></div></section>
+<section id="trends" hidden><h2>個人進步趨勢</h2><div class="buttons"><select id="athleteFilter" aria-label="球員"></select><select class="rfilter" aria-label="分析位置"><option value="attack">攻擊手</option><option value="setter">二傳手</option></select><select id="skillFilter" aria-label="球種"></select></div><div id="trendBody"></div></section>
+<section id="squad" hidden><div class="bar"><h2>球隊訓練報告</h2><div class="buttons"><select class="rfilter" aria-label="位置"><option value="attack">攻擊手</option><option value="setter">二傳手</option></select><button id="teamCSV">下載 CSV</button><button id="teamPrint">列印 / PDF</button></div></div><div id="teamBody"></div></section>
+<div class="bar backup"><div><small id="storageNote"></small><br><small>轉電腦或分享給教練前請備份。備份含球員資料，不含影片。</small></div><div class="buttons"><button id="backup">匯出球隊備份</button><label class="file">合併備份<input type="file" hidden id="recover" accept=".json"></label></div></div></dialog>
+<dialog id="dual"><div class="bar"><div class="rubric">STARK　 /　雙片同步</div><button data-close="dual">關閉 ×</button></div><h2 id="syncTitle">同步回看</h2><div id="dualGrid"><div><small id="duA"></small><video id="va" muted playsinline preload="auto"></video></div><div><small id="duB"></small><video id="vb" muted playsinline preload="auto"></video></div></div>
+<input id="duSeek" type="range" min="-1" max="1" step=".001" value="0" aria-label="相對時間"><div class="buttons"><button id="duPlay" class="hot">同步播放</button><button id="duZero">回到對齊點</button><button id="duLess">−1 格</button><button id="duMore">+1 格</button><select id="duSpeed" aria-label="速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1">1×</option></select><b id="duTime"></b></div><div class="buttons"><small>微調右片</small><button id="offsetLess">提早一格</button><button id="offsetMore">延後一格</button><small id="duOffset"></small></div><div id="duStats"></div></dialog>
+<div id="toast3" role="status" hidden></div><div id="paper3"></div>
+
+
+
 <div hidden id="saving">正在本機錄製慢鏡，請保持分頁在前景…</div>
 <script>
 const $=id=>document.getElementById(id),v=$('v'),c=$('c'),ctx=c.getContext('2d'),clamp=(n,l,h)=>Math.min(h,Math.max(l,n)),say=(id,s)=>$(id).textContent=s;
@@ -179,26 +381,26 @@ const setTraining=[
 ['跳傳在最高點出手','2 組 × 6 球','原地起跳傳球，先感受身體到頂的一刻，再在最高點觸球出手。落地保持平衡，準備下一動作。','出手時間與身體最高點相差不超過 0.1 秒算成功。']];
 const isSet=()=>(data?.role||role)==='setter',drills=()=>isSet()?setTraining:training;
 const issueText={attack:['進攻路線遇上攔網','助跑有碎步或等球','練習落地控制與再移動','暫未看清，需補拍'],setter:['出手點不穩定','弧度高低不一','跳傳出手時機','暫未看清，需補拍']};
-function roleUI(){
- let set=isSet(),btn=$('roleBtn');btn.textContent='分析對象：'+(set?'二傳手':'攻擊手');
- Array.from($('issue').options).slice(1).forEach((o,i)=>o.textContent=issueText[set?'setter':'attack'][i]);
- document.body.classList.toggle('setter',set);
- for(let b of document.querySelectorAll('#rolePick .roles button'))b.classList.toggle('sel',b.dataset.role===role)
-}
-function askRole(){
- scanMessage='請先選擇分析攻擊手或二傳手';plain5();roleUI();
- $('rolePick').hidden=false;setStatus('請先選擇分析對象。');
- requestAnimationFrame(()=>document.querySelector('#rolePick .roles button.sel,#rolePick .roles button')?.focus())
-}
-function chooseRole(x){
- $('rolePick').hidden=true;let first=!roleAsked;roleAsked=true;
- if(!first&&x===role&&results.length)return roleUI();
- role=x;halt();disarm();results=[];active=-1;$('clips').replaceChildren();scanMessage='';
- history=[];data=clean();data.label=meta.name.replace(/\.[^.]+$/,'').slice(-36);focus=false;mode=2;
- roleUI();refresh();scan()
-}
-for(let b of document.querySelectorAll('#rolePick .roles button'))b.onclick=()=>chooseRole(b.dataset.role);
-$('roleBtn').onclick=()=>{if(busy||recording)return;if(results.length&&!confirm('切換分析對象會重新掃描，並清除未匯出的記錄。繼續？'))return;roleAsked=true;askRole()};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 let focus=false,overlay=true,mode=2,loop=false,data,history=[],url='',meta={},last=-1,serial=0,role='attack',roleAsked=false;
@@ -220,9 +422,9 @@ function draw(){
  for(let j=1;j<ball.length;j++){let a=ball[j-1],b=ball[j];if(a[0]>t||t>ball.at(-1)[0]+.33)break;if(b[0]-a[0]>.24)continue;let e=b[0]<=t?b.slice(1):bt;if(e)line(xy(a.slice(1)),xy(e),a[0]>=def-.004?mint:a[0]>=hit-.004?gold:mint,false)}
  if(bt)ring(xy(bt),Math.max(15*unit,7*s),t>def+.02?mint:gold);
  if(pt){let [a,b]=xy(pt),label=(data.label.match(/#\d{1,2}/)?.[0]||(isSet()?'二傳':'攻手')),u=unit,lx=clamp(a-154*u,5,W-90*u),ly=clamp(b-95*u,8,H-52*u);line([lx+45*u,ly+20*u],[a-9*u,b],mint);ctx.fillStyle=mint;ctx.fillRect(lx,ly,79*u,41*u);ctx.fillStyle=bg;ctx.font='bold '+23*u+'px system-ui';ctx.fillText(label,lx+12*u,ly+29*u)}
- paintBio(t,xy,unit,line);
+ paintBio(t,xy,unit,line); paintPose(t,xy,unit,line,ring);
  overlay5(t,xy,unit,ring);
- }
+ } paintCorners(xy,unit,ring);
  $('scrub').value=t;say('time',t.toFixed(2)+' / '+v.duration.toFixed(2)+' 秒');let phase=-1;
  for(let b of $('strip5').children)b.classList.toggle('sel',Math.abs(+b.dataset.t-t)<.075);
  data.events.forEach((z,i)=>{if(valid(z)&&t>=z-.006)phase=i});
@@ -300,7 +502,7 @@ function refresh(){
  ['removeMark','which','who','clear','track','p0','p1','p2'].forEach(id=>$(id).disabled=false);
  $('undo').disabled=!history.length;say('feedback','已記錄球員 '+data.paths[0].length+' 點，排球 '+data.paths[1].length+' 點。');
  say('zoom',focus?'全場':'放大追蹤');$('zoom').hidden=!data.paths.some(l=>l.length);
- say('how','點選時間回看動作。綠線是可見球路，黃圈標示排球或腳步。自動標記為估計值。');
+ say('how','點選時間回看動作。紅線是可見球路，白圈是排球或腳步。放大追蹤可看關節角度。自動標記為估計值。');
  modeSet(mode);stats();renderBio();last=-2;draw();if(last===-2)info(-1)
 }
 function stats(){
@@ -311,24 +513,24 @@ function stats(){
  let group=box.querySelector('.buttons');['成功','未達','撤回'].forEach((s,j)=>{let b=button(group,s,()=>{j===2?log.pop():log.push(!j);stats()});b.disabled=j===2&&!log.length});$('drills').appendChild(box)
  })
 }
-function remember(){history.push(structuredClone({set5:data.set5,auto5:data.auto5,bio:bio(),est:data.est,paths:data.paths,events:data.events}));if(history.length>60)history.shift()}
+function remember(){history.push(structuredClone({pose:data.pose,set5:data.set5,auto5:data.auto5,bio:bio(),est:data.est,paths:data.paths,events:data.events}));if(history.length>60)history.shift()}
 function modeSet(i){mode=i;[0,1,2].forEach(j=>$('p'+j).classList.toggle('sel',i===j));c.style.cursor=i===2?'default':'crosshair'}
 function setLoop(x){loop=x;$('loop').classList.toggle('sel',x);say('loop',x?'結束循環':'循環這球')}
-function seek(t){if(!valid(v.duration))return;v.pause();v.currentTime=clamp(t,0,v.duration);draw()}
+function seek(t){if(!valid(v.duration))return;limit3=null;v.pause();v.currentTime=clamp(t,0,v.duration);draw()}
 function play(){v.playbackRate=Number($('speed').value);v.play().catch(e=>{if(e.name!=='AbortError')say('msg','播放失敗，請在 Chrome 或 Edge 開啟 MP4。')})}
-function range(){let a=data.events[0]??(valid(data.events[2])?data.events[2]-1.5:data.paths[1][0]?.[0]??0),b=data.events[5]??data.events[4]??(valid(data.events[2])?data.events[2]+.65:data.paths[1].at(-1)?.[0]??v.duration);a=Math.min(a,clock("take")??a,clock("start")??a,clock("f0")??a);return [Math.max(0,a-.7),Math.min(v.duration,b+.65)]}
-function tick(){if(v.paused)return;if(loop&&v.currentTime>=range()[1]-.015)v.currentTime=range()[0];draw();requestAnimationFrame(tick)}
+function range(){let r=results[active];if(r&&good3(r,role)){let z=isSet()?r.a.t:r.b.t,begin=isSet()?z-.95:Math.min(data.auto5?.steps?.[0]?.[0]??z-1.36,r.a.t)-.35,end=Math.max(r.b.t+.64,(data.events[4]??z)+.5);return [Math.max(0,begin),Math.min(v.duration,end)]}let a=data.events[0]??(valid(data.events[2])?data.events[2]-1.5:data.paths[1][0]?.[0]??0),b=data.events[5]??data.events[4]??(valid(data.events[2])?data.events[2]+.65:data.paths[1].at(-1)?.[0]??v.duration);a=Math.min(a,clock("take")??a,clock("start")??a,clock("f0")??a);return [Math.max(0,a-.7),Math.min(v.duration,b+.65)]}
+function tick(){if(v.paused)return;if(limit3!==null&&!recording&&v.currentTime>=limit3){limit3=null;v.pause();draw();return}if(loop&&v.currentTime>=range()[1]-.015)v.currentTime=range()[0];draw();requestAnimationFrame(tick)}
 function openVideo(file){
- scanMessage='';autoCache=null;roleAsked=false;$('rolePick').hidden=true;$('roleBtn').hidden=false;document.body.classList.remove('expert');say('expert5','進階分析與修正'); pen='';guideText=''; halt();disarm();results=[];active=-1;$('clips').replaceChildren();$('auto').hidden=false;$('exports').hidden=false;
- document.body.classList.add('loaded');say('prompt','拖放另一段影片');say('hint','本機處理 · 分享此 HTML 不會附帶你的影片或記錄');
+ scanMessage='';autoCache=null;roleAsked=false;$('roleBtn').hidden=false;document.body.classList.remove('expert');say('expert5','進階分析與修正'); pen='';guideText=''; halt();disarm();results=[];active=-1;$('clips').replaceChildren();$('auto').hidden=false;$('exports').hidden=false;
+ document.body.classList.add('loaded');say('prompt','可拖放新一組影片');say('hint','本機處理 · 分享此 HTML 不會附帶你的影片或記錄');say('openText','更換影片');
  $('from').value=0;setStatus('等待讀取影片…');serial++;v.pause();setLoop(false);if(url)URL.revokeObjectURL(url);
  focus=false;mode=2;overlay=true;history=[];data=clean();data.label=file.name.replace(/\.[^.]+$/,'').slice(-36);ctx.clearRect(0,0,c.width,c.height);
  meta={name:file.name,size:file.size};
  say('msg','影片只在本機處理 · 關閉前請匯出記錄');say('show','隱藏標記');
  $('edit').open=false;$('speed').value='.25';v.src=url=URL.createObjectURL(file);v.load();refresh()
 }
-v.onloadedmetadata=()=>{$('scrub').max=v.duration;v.playbackRate=.25;refresh();askRole()};
-v.onerror=()=>{halt();scanMessage='無法讀取影片';plain5();setStatus('瀏覽器無法播放這個檔案。請用桌面 Chrome 或 Edge，選擇 H.264 MP4。')};
+
+
 v.onloadeddata=v.onseeked=v.onpause=()=>{draw();if(v.paused)say('play','播放')};
 v.onplay=()=>{say('play','暫停');tick()};v.onended=()=>{if(loop){v.currentTime=range()[0];play()}};
 $('scrub').oninput=e=>seek(+e.target.value);$('speed').onchange=e=>v.playbackRate=+e.target.value;
@@ -341,24 +543,24 @@ $('show').onclick=()=>{overlay=!overlay;say('show',overlay?'隱藏標記':'顯�
 
 [0,1,2].forEach(i=>$('p'+i).onclick=()=>{pen="";guideText="";renderBio();disarm();v.pause();if(i!==2){focus=false;say('zoom','放大追蹤');draw()}modeSet(i);if(!overlay)$('show').click()});
 $('undo').onclick=()=>{if(history.length){pen="";guideText="";let prev=history.pop();prev.bio.o=bio().o;prev.bio.n=bio().n;Object.assign(data,prev);refresh()}};
-$('clear').onclick=()=>{if(confirm('清空時間及座標？保留評語和訓練成績。')){remember();bio().p={};bio().hip=[];pen="";guideText="";data.paths=[[],[]];data.events=Array(6).fill(null);data.auto5=null;data.set5=null;data.est=[];refresh()}};
+$('clear').onclick=()=>{if(confirm('清空時間及座標？保留評語和訓練成績。')){remember();bio().p={};bio().hip=[];pen="";guideText="";data.paths=[[],[]];data.events=Array(6).fill(null);data.pose=[];data.auto5=null;data.set5=null;data.est=[];refresh()}};
 $('who').oninput=e=>{data.label=e.target.value;say('title',data.label||(isSet()?'二傳分析':'進攻分析'));reportBio(calc())};
 $('issue').onchange=e=>{data.issue=e.target.value;stats();info(last)};$('notes').oninput=e=>{data.notes=e.target.value;reportBio(calc());info(last)};
 c.onclick=e=>{
- if(!pen&&!aiming&&(mode===2||!$('edit').open)){$('play').click();return}
+ if(!groundMode&&!pen&&!aiming&&(mode===2||!$('edit').open)){$('play').click();return}
  if(v.readyState<2)return;
  v.pause();let rect=c.getBoundingClientRect(),r=Math.min(rect.width/c.width,rect.height/c.height),X=(e.clientX-rect.left-rect.width/2)/(r*c.width)+.5,Y=(e.clientY-rect.top-rect.height/2)/(r*c.height)+.5;
- if(X<0||X>1||Y<0||Y>1)return;
+ if(X<0||X>1||Y<0||Y>1)return; if(groundMode)return groundClick(X,Y);
  if(pen){let [x,y,w,h]=roi();return markBio(pen,x+X*w,y+Y*h)} if(aiming&&!v.seeking)return seedAt(X,Y);if(aiming)return; remember();let t=v.currentTime;data.paths[mode]=data.paths[mode].filter(a=>Math.abs(a[0]-t)>.005);data.paths[mode].push([t,roi()[0]+X*roi()[2],roi()[1]+Y*roi()[3]]);data.paths[mode].sort((a,b)=>a[0]-b[0]);refresh()
 };
 function download(blob,name){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
 $('shot').onclick=()=>{v.pause();draw();c.toBlob(b=>download(b,'Stark-'+v.currentTime.toFixed(3)+'.png'))};
-$('save').onclick=()=>download(new Blob([JSON.stringify({version:1,video:meta,data},null,2)],{type:'application/json'}),'Stark-'+new Date().toISOString().replaceAll(':','-')+'.json');
+
 function safe(o){
  let a=o.data;
  return o.version===1&&(a.role==null||['attack','setter'].includes(a.role))&&validSet5(a.set5)&&validate5(a.auto5)&&validBio(a.bio)&&(a.est==null||Array.isArray(a.est)&&a.est.every(k=>[0,1,2,4].includes(k)))&&o.video.name===meta.name&&o.video.size===meta.size&&typeof a.label==='string'&&typeof a.notes==='string'&&['','0','1','2','3'].includes(a.issue)&&Array.isArray(a.events)&&a.events.length===6&&a.events.every(t=>t===null||valid(t)&&t>=0&&t<=v.duration+.1)&&Array.isArray(a.scores)&&a.scores.length===3&&a.scores.every(z=>Array.isArray(z)&&z.every(x=>typeof x==='boolean'))&&Array.isArray(a.paths)&&a.paths.length===2&&a.paths.every(L=>Array.isArray(L)&&L.every((p,i)=>Array.isArray(p)&&p.length===3&&p.every(valid)&&(!i||p[0]>L[i-1][0])))
 }
-$('restore').onchange=async e=>{let file=e.target.files[0],id=serial;if(!file)return;e.target.value='';try{let o=JSON.parse(await file.text());if(id!==serial||!safe(o))throw Error();if(!confirm('用這份記錄取代目前的標記及成績？'))return;halt();disarm();setStatus('已從本機還原。');pen="";guideText="";data=o.data;data.role??='attack';role=data.role;roleAsked=true;if(active>=0)results[active].saved=data;history=[];mode=2;refresh();seek(data.events[2]??data.paths[1].at(-1)?.[0]??0);say('msg','記錄已還原')}catch{alert('請先打開相同檔名、大小的原片，再讀取相符的 JSON。')}};
+
 function detect(p,old,w,h,t){
  if(!old)return [];
  let a=regions(p,old,w,h,t,true),b=regions(p,old,w,h,t,false);
@@ -602,36 +804,36 @@ function report(i,plan){
 }
 function setStatus(msg){say('status',msg)}
 function halt(){token++;$('clips').inert=false;scanning=false;$('seed').disabled=false;$('near').disabled=false;$('fullscan').disabled=false;$('stop').hidden=true;$('bar').hidden=true;$('scan').disabled=false}
-async function useClip(i){
- if(i<0||!results[i]||busy||recording)return;pen="";guideText="";disarm();v.pause();
- let r=results[i];
- if(!r.saved&&r.jump===undefined&&!r.partial){
- let id=token,q=++pick5;setStatus('正在分析攻手的移動…');
- r.jump=await readJump5(role==='setter'?{...r,b:r.a}:r,id);if(token!==id||q!==pick5||busy||recording)return;
- setStatus('已完成分析，可選其他球路回看。')
- }else pick5++;
- scanMessage='';
- if(active>=0)results[active].saved=data;
- active=i;
- let previous=bio(),copy=freshBio();
- for(let k of ['floor','high','x0','x1'])if(previous.p[k])copy.p[k]=previous.p[k].slice();
- for(let k of ['ref','ground','factor'])if(previous.n[k])copy.n[k]=previous.n[k];
- if(previous.o.view)copy.o.view=previous.o.view;
- let setter=role==='setter',track=[[],r.track.map(p=>[p.t,p.x*v.videoWidth/r.w,p.y*v.videoHeight/r.h])],label=meta.name.replace(/\.[^.]+$/,'').slice(-30)+' · '+(i+1);
- data=r.saved||(setter?{...clean(),bio:copy,label,est:r.partial?[]:[0],events:r.partial?Array(6).fill(null):[r.a.t,null,null,null,null,null],paths:track}:{...clean(),bio:copy,label,est:(r.partial||!r.jump)?[]:[0,2],events:(r.partial||!r.jump)?Array(6).fill(null):[r.a.t,null,r.b.t,null,null,null],paths:track});
- if(!r.saved)apply5(r);
- r.saved=data;history=[];focus=false;setLoop(false);mode=2;
- Array.from($('clips').children).forEach((b,j)=>b.classList.toggle('sel',i===j));
- refresh();seek(setter?(data.events[0]??r.a.t):(data.events[2]??r.b.t)); if($('clips').children[i])$('clips').children[i].textContent=clipName(r,i);
- say('msg',setter?(r.partial?'僅找到部分球路 · 未確認二傳':'已找到二傳出手 · 可慢放回看'):r.jump?'已自動標記 · 可慢放回看':'僅找到球路 · 未確認攻手');
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 async function scan(full=false,seed=null){
  if(!valid(v.duration)||busy||recording||scanning)return;
- if(!roleAsked)return askRole();
+ if(!roleAsked)return;
  let start=clamp(+$('from').value||0,0,Math.max(0,v.duration-.1)),end=Math.min(v.duration,start+60);
  if(full){start=0;end=v.duration}
  if(seed){start=Math.max(0,seed.t-1.6);end=Math.min(v.duration,seed.t+1.6)}
- const previously=active;scanMessage=''; disarm();scanning=true;let id=++token;
+ const previously=active;scanMessage=''; disarm();scanning=true;let id=++token; let current=job;jobBar();
  $('seed').disabled=$('near').disabled=$('fullscan').disabled=true;
  $('stop').hidden=false;$('bar').hidden=false;$('bar').value=0;$('scan').disabled=true;
  let probe=document.createElement('video');probe.muted=true;probe.playsInline=true;probe.preload='auto';
@@ -655,50 +857,55 @@ async function scan(full=false,seed=null){
   if(!seed&&i<900)cache.frames.push(gray5(px,w,h));
   if(seed)row.push(...regions(px,prev,w,h,t,false,seed.color).filter(p=>!row.some(a=>Math.hypot(a.x-p.x,a.y-p.y)<w*.012)));
   pts.push(row);prev=px;
-  if(i%5===0){$('bar').value=(i+1)/count;setStatus('本機掃描中　'+Math.round((i+1)/count*100)+'%　／　'+t.toFixed(1)+' 秒')}
+  if(i%5===0){$('bar').value=(i+1)/count;stat3('影片 '+(job.i+1)+' / '+jobs.length+' · 掃描中　'+Math.round((i+1)/count*100)+'%　／　'+t.toFixed(1)+' 秒')}
  }
  if(id!==token)return;if(seed)return follow(seed,pts,w,h);let res=flights(pts,w,h);
  cache.complete=count<=900;
- if(!res.length){results=[];active=-1;$('clips').replaceChildren();scanMessage='未找到連續球路';setStatus('這一段沒有找到連續球路。試用較清楚的原片，或掃描其他時段。');if(!data.paths[1].length)plain5();return}
- results=res.map(r=>({...r,w,h}));active=-1;$('clips').replaceChildren();
- $('clips').inert=true;
- setStatus(role==='setter'?'已找到球路，正在比對二傳出手…':'已找到球路，正在比對助跑與起跳…');
- const queue=role==='setter'?[]:results.filter(r=>!r.partial).slice(0,4);
- for(let r of queue){
- await new Promise(ok=>setTimeout(ok,20));if(id!==token)return;
- r.jump=await readJump5(r,id);if(id!==token)return;
- if(r.jump){results.splice(results.indexOf(r),1);results.unshift(r);break}
- }
- results.forEach((r,i)=>button($('clips'),clipName(r,i),()=>useClip(i)));
- setStatus('已分析 '+sec5(end-start)+'，找到 '+res.length+' 段球路。'+(role==='setter'?'已選出第一段傳球，可按時間切換。':results[0].jump?'已選出進攻片段。':'可選擇其他片段回看。'));
- if(previously>=0||!pen&&!Object.keys(bio().p).length&&!Object.keys(bio().o).length&&!Object.keys(bio().n).length&&!busy&&!recording&&!data.events.some(valid)&&!data.paths.some(p=>p.length)&&!data.notes&&!data.issue&&data.label===meta.name.replace(/\.[^.]+$/,'').slice(-36)&&!data.scores.some(s=>s.length))await useClip(0);
- else setStatus('找到 '+res.length+' 段。請先匯出現有記錄，再按候選時間切換。')
- }catch(e){console.warn(e);if(id===token){setStatus('無法自動讀取這段影片，請試用 H.264 MP4。');scanMessage='影片讀取中斷';plain5()}}
- finally{probe.removeAttribute('src');probe.load();if(id===token)halt()}
+ let list=res.map(r=>({...r,w,h}));$('clips').inert=true;await enrich3(list,id);if(id!==token||job!==current)return;
+ for(let r of list){let old=current.results.find(v=>Math.abs(v.a.t-r.a.t)<.05&&Math.abs(v.b.t-r.b.t)<.05);if(old)r.bank=old.bank}
+ current.results=list;current.failed=false;current.choice={};current.unlinked={};active=-1;renderJob()
+ }catch(e){if(id===token){console.warn(e);if(!seed){current.failed=true;current.results=[];active=-1;renderJob()}else stat3('未能繼續追蹤。')}}
+ finally{probe.removeAttribute('src');probe.load();if(id===token){halt();jobBar();if(!seed)advance(current)}}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
-$('stop').onclick=()=>{halt();scanMessage='已停止分析';plain5();setStatus('已停止掃描。可以手動標記或重新掃描。')};
+
 $('scan').onclick=()=>{if(!results.length||confirm('重新掃描會重建候選清單，請先匯出要保留的各球記錄。繼續？'))scan()};
 $('fullscan').onclick=()=>{if(!scanning&&confirm('按每秒約 15 次取樣掃描整段影片，長片可能需時較久。請先匯出需要保留的記錄。繼續？'))scan(true)};
 $('near').onclick=()=>{$('from').value=Math.max(0,v.currentTime-3).toFixed(2);$('scan').click()};
-function importVideo(file){
- if(!file||busy||recording)return;
- if(url&&v.readyState>0&&!confirm('切換影片會清除未匯出的記錄。繼續？'))return;
- openVideo(file)
-}
+
+
+
+
+
 document.ondragover=e=>{e.preventDefault();$('drop').classList.add('hover')};
 document.ondragleave=e=>{if(!e.relatedTarget)$('drop').classList.remove('hover')};
-document.ondrop=e=>{e.preventDefault();$('drop').classList.remove('hover');importVideo(e.dataTransfer.files[0])};
-$('open').onchange=e=>{importVideo(e.target.files[0]);e.target.value=''};
+
+
 
 
 
 
 $('removeMark').onclick=()=>{remember();setEvent(+$('which').value,null);refresh()};
-document.onkeydown=e=>{if(e.key==='Escape'&&pen){pointMode();return}if(!data||busy||recording||e.target.closest('input,textarea,select,summary')||e.key===' '&&e.target.closest('button')||e.ctrlKey||e.metaKey)return;let k={'ArrowLeft':'back','ArrowRight':'next',' ':'play'}[e.key];if(k){e.preventDefault();$(k).click()}};
+document.onkeydown=e=>{if(document.querySelector('dialog[open]'))return;if(e.key==='Escape'&&pen){pointMode();return}if(!data||busy||recording||e.target.closest('input,textarea,select,summary')||e.key===' '&&e.target.closest('button')||e.ctrlKey||e.metaKey)return;let k={'ArrowLeft':'back','ArrowRight':'next',' ':'play'}[e.key];if(k){e.preventDefault();$(k).click()}};
 function csv(){
  let lines=['event,seconds,interval_from_previous_s,source'];data.events.forEach((t,i)=>lines.push([names[i],valid(t)?t.toFixed(3):'',valid(t)&&valid(data.events[i-1])?(t-data.events[i-1]).toFixed(3):'',valid(t)?(data.est?.includes(i)?'estimate':'manual'):''].join(',')));
  lines.push('','object,seconds,x_px,y_px');data.paths.forEach((L,j)=>L.forEach(p=>lines.push([j?'ball':'player',...p.map(v=>v.toFixed(3))].join(','))));
- if(data.auto5){lines.push('','estimated_event,seconds','身體最高點,'+(valid(data.auto5.peak)?data.auto5.peak.toFixed(3):''));data.auto5.steps.forEach(([t],i)=>lines.push('第'+(i+1)+'步,'+t.toFixed(3)))}
+ if(data.auto5){lines.push('','estimated_event,seconds','身體最高點,'+(valid(data.auto5.peak)?data.auto5.peak.toFixed(3):''));data.auto5.steps.forEach(([t],i)=>lines.push('第'+(i+1)+'步,'+t.toFixed(3)))} if(isSet()&&data.set5){let s=data.set5;lines.push('','setter,seconds','出手,'+s.release,'到頂,'+(s.apex??''),'攻手起跳,'+(s.partner??''))}
  csvBio(lines); download(new Blob(['\uFEFF'+lines.join('\r\n')],{type:'text/csv'}),'Stark-'+(data.events[2]??0).toFixed(2)+'.csv')
 }
 $('csv').onclick=csv;
@@ -1034,7 +1241,7 @@ function renderBio(){
 }
 function scaleText(q){return '水平 '+(q.sx?fmt(q.sx,3)+' cm/px':'px')+'　垂直 '+(q.sy?fmt(q.sy,3)+' cm/px':'px')}
 function reportBio(q){
- plain5(); let b=bio(),all=$('rbody');all.replaceChildren();
+ plain5();extras3(); let b=bio(),all=$('rbody');all.replaceChildren();
  let obs=Object.entries(b.o).filter(([k,v])=>v);
  say('reportCount',q.rows.length+' 項數據　／　'+obs.length+' 項觀察');
  let summary=$('rsum');summary.replaceChildren();
@@ -1254,7 +1461,7 @@ function jump5(r,frames,start){
  let early=speed(-10,-7),late=speed(-7,-4),last=speed(-4,-1);
  if(early>=D*.5&&late>=D*.5){pace=late/early;brake=last/late}
  }
- return {lift,down,peak:T(peak),path,steps,pace,brake,score:top.score,n:candidates.length}
+ let pose=solvePose(path,frames,start,w,h,D,floor,before.y,[T(K),A,B]);return {pose,lift,down,peak:T(peak),path,steps,pace,brake,score:top.score,n:candidates.length}
 }
 async function readJump5(r,id){
  if(r.partial)return null;
@@ -1275,10 +1482,10 @@ async function readJump5(r,id){
  return jump5(r,frames,start)
  }catch{return null}finally{probe.removeAttribute('src');probe.load()}
 }
-function clipName(r,i){
- if(role==='setter')return (r.partial?'片段':r.jump?'跳傳':'傳球')+' '+(i+1)+' · '+sec5(r.a.t);
- return (r.jump?'進攻':r.partial?'片段':'球路')+' '+(i+1)+' · '+sec5(r.jump?r.b.t:r.a.t)
-}
+
+
+
+
 function set5(r){
  let a=r.a,p=r.peak,b=r.b,cut=!!r.split||p.y<.105*r.h,rise=(a.y-p.y)/r.h,up=p.t-a.t,seen=!cut&&up>=.1&&rise>=.05;
  return {release:a.t,apex:seen?p.t:null,end:b.t,rise:seen?rise:null,dx:(b.x-a.x)/r.w,cut}
@@ -1288,28 +1495,28 @@ function validSet5(z){
  const num=x=>x==null||valid(x);
  return typeof z==='object'&&valid(z.release)&&valid(z.end)&&valid(z.dx)&&num(z.apex)&&num(z.rise)&&typeof z.cut==='boolean'
 }
-function apply5(r){
- if(role==='setter'){
-  if(r.partial)return;data.set5=set5(r);
-  const z=r.jump;if(!z)return;
-  data.auto5={lift:z.lift,down:z.down,peak:z.peak,pace:null,brake:null,steps:[]};
-  if(valid(z.lift)&&z.lift<r.a.t+.2){data.events[1]=z.lift;data.est.push(1)}
-  if(valid(z.down)&&z.down>r.a.t-.2){data.events[4]=z.down;data.est.push(4)}
-  data.paths[0]=z.path.map(([t,x,y])=>[t,x*v.videoWidth,y*v.videoHeight]);return
- }
- const z=r.jump;if(!z)return;
- let {lift,peak,down,pace,brake,steps,path}=z;
- data.auto5={lift,down,peak,pace,brake,steps};
- if(valid(lift)){data.events[1]=lift;data.est.push(1)}
- if(valid(down)){data.events[4]=down;data.est.push(4)}
- data.paths[0]=path.map(([t,x,y])=>[t,x*v.videoWidth,y*v.videoHeight])
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 async function print5(){
  if(busy||recording||scanning||v.readyState<2)return;
  v.pause();setLoop(false);
  let prev=v.currentTime,old=overlay,zoom=focus,grid=make($('easy'),'div',null,'');
  grid.id='photo5';$('easy').querySelector('h2').after(grid);
- let buttons=(isSet()?[0,1,4]:[1,2,4]).filter(i=>valid(data.events[i])).sort((x,y)=>data.events[x]-data.events[y]);
+ let buttons=(isSet()?[0,2,4]:[1,2,4]).filter(i=>valid(data.events[i])).sort((x,y)=>data.events[x]-data.events[y]);
  busy=true;document.querySelector('main').inert=true;
  try{
  overlay=true;focus=false;
@@ -1350,7 +1557,7 @@ function plain5(){
  const row=(cap,value,desc)=>{let tile=make(box,'article',null,'result5');make(tile,'small',cap);make(tile,'b',value);if(desc)make(tile,'p',desc);return tile};
  const gap=ball.some((p,i)=>i&&p[0]-ball[i-1][0]>.24),ok=valid(hit)&&(a||!data.est?.includes(2));
  const time=(t)=>sec5(t/factor);
- let near=valid(peak)&&valid(hit)&&Math.abs(hit-peak)<=.1;
+ let near=valid(peak)&&valid(hit)&&Math.abs(hit-peak)/factor<=.1;
  let headline=ok&&valid(peak)?near?'擊球時接近身體最高點':hit>peak?'過了最高點才擊球':'還在上升時擊球':ok?'已找到擊球時刻':ball.length?'看得到球路，未能確認扣球':times.length?'本球時間記錄':scanMessage||'正在尋找這球的關鍵動作';
  let top=make(box,'div',null,'bar');make(top,'div','STARK VOLLEYBALL　/　'+(ok?'進攻報告':'影片分析'),'tag');
  if(times.length||ball.length)button(top,'列印 / PDF',print5);
@@ -1365,8 +1572,8 @@ function plain5(){
  let stepOK=foot.length===3&&foot.every(valid)&&foot[0]<foot[1]&&foot[1]<foot[2]&&(!valid(lift)||foot[2]<=lift);
  let tip='';
  if(stepOK){
- let d1=foot[1]-foot[0],d2=foot[2]-foot[1],diff=d1-d2;
- let txt=diff>.12?'最後兩步接得更快':diff>.045?'最後兩步略快':diff<-.12?'最後兩步相隔較久':'最後三步節奏相近';
+ let d1=foot[1]-foot[0],d2=foot[2]-foot[1],diff=(d1-d2)/factor;
+ let txt=diff>.12?'最後兩步接得更快':diff<-.12?'最後兩步相隔較久':'最後三步節奏相近';
  let block=row('助跑節奏',txt,'第一步到第二步約 '+time(d1)+'，第二步到第三步約 '+time(d2)+'。');
  if(!manual&&Math.abs(diff)<=.075)make(block,'small','兩段間隔相差很小，未必真的有快慢之分。','caution5');
  let bars=make(block,'div',null,'bars5');
@@ -1375,7 +1582,7 @@ function plain5(){
  }else if(ok)row('助跑節奏','三步沒有全部看清','腳部太小或被擋住，無法比較三步快慢。');
  if(!manual&&valid(a?.pace)&&valid(lift)&&Math.abs(lift-a.lift)<.11){
  let pace=a.pace,brake=a.brake;
- row('起跳前的移動',pace>1.15?'先加快'+(brake<.64?'，再收步':''):pace<.82?'起跳前已放慢':brake<.64?'速度相近，最後收步':'前後速度相近','從畫面看，'+(pace>1.15?'中段比前段移動得快':pace<.82?'中段比前段移動得慢':'前段和中段移動速度接近')+(brake<.64?'，離地前放慢了。':'。')+'這裏比較的是畫面中的橫向移動。')
+ row('離地前的移動',pace>1.15?'先加快'+(brake<.64?'，再收步':''):pace<.82?'起跳前已放慢':brake<.64?'速度相近，最後收步':'前後速度相近','從畫面看，'+(pace>1.15?'中段比前段移動得快':pace<.82?'中段比前段移動得慢':'前段和中段移動速度接近')+(brake<.64?'，離地前放慢了。':'。')+'這裏比較的是畫面中的橫向移動。')
  }
  if(ok&&valid(pass)&&hit>pass){
  let desc=validJump&&lift>=pass?'球離開二傳約 '+time(lift-pass)+'後起跳。':validJump&&lift<pass?'起跳比二傳出手早約 '+time(pass-lift)+'。':'';
@@ -1403,7 +1610,7 @@ function plainSet5(box,strip,times){
  const time=t=>sec5(t/factor);
  let rel=data.events[0]??z?.release,lift=data.events[1],down=data.events[4],body=b.p.peak?.[0]??a?.peak;
  let jumped=valid(lift)&&valid(rel)&&rel>=lift-.05&&(!valid(down)||rel<=down);
- let near=jumped&&valid(body)&&Math.abs(rel-body)<=.1;
+ let near=jumped&&valid(body)&&Math.abs(rel-body)/factor<=.1;
  let up=z&&valid(z.apex)?(z.apex-z.release)/factor:null;
  let tempo=valid(up)?(up<.32?'低平快傳':up<.55?'中等弧度傳球':'高弧度傳球'):'';
  let top=make(box,'div',null,'bar');make(top,'div','STARK VOLLEYBALL　/　'+(valid(rel)?'二傳報告':'影片分析'),'tag');
@@ -1411,18 +1618,18 @@ function plainSet5(box,strip,times){
  let headline=!valid(rel)?(ball.length?'看得到球路，未能確認二傳':scanMessage||'正在尋找這一傳'):jumped&&valid(body)?(near?'跳傳出手接近身體最高點':rel>body?'跳傳：身體下降時才出手':'跳傳：身體仍在上升時出手'):tempo||'已找到二傳出手時刻';
  make(box,'h2',headline);
  if(!valid(rel)&&!ball.length){make(box,'p',scanMessage==='請先選擇分析攻擊手或二傳手'?'選擇「二傳手」後，會找出傳球出手、球的最高點和跳傳時機。':'建議用原速、固定鏡頭，保留二傳手全身、整段球路和球網。');return}
- if(!valid(rel)){make(box,'p','試在清單中選其他片段，或用「點球追蹤」在出手那一格點球心。');return}
+ if(!valid(rel)){make(box,'p','請試看其他片段。這段球路沒有足夠證據確認二傳。');return}
  if(valid(up))make(box,'p','出手後約 '+sec5(up)+'球到最高點'+(z&&valid(z.end)?'，整段可見球路約 '+time(z.end-z.release):'')+'。','lead5');
- else make(box,'p',z?.cut?'球飛出畫面頂部，看不到最高點，只能確認出手時刻。':'出手段未完整拍到，無法估計弧度。','lead5');
+ else make(box,'p',z?.cut?'球路中途有缺口，無法確認最高點。':'出手段未完整拍到，無法估計弧度。','lead5');
  if(valid(up)){
-  let h=t=>4.905*t*t,e=1/15/factor,lo=h(Math.max(0,up-e)),hi=h(up+e);
-  let tile=row('傳球弧度',tempo,'按球升到最高點的時間，以自由落體推算，最高點約高於出手點 '+h(up).toFixed(1)+' 米（約 '+lo.toFixed(1)+'–'+hi.toFixed(1)+' 米）。');
-  make(tile,'small','每秒取樣約 15 次，時間誤差約 ±0.07 秒；慢鏡片請在進階頁填原速倍數。','caution5')
+  let tile=row('傳球弧度',tempo,'按排球由出手至到頂的時間分組，不能直接量出離地高度。');
+
+  make(tile,'small','每秒取樣約 15 次，每次相隔約 0.07 秒，實際誤差可能更大。慢鏡原片請在「本球歸檔」設定。','caution5')
  }
  if(z)row('傳球方向',Math.abs(z.dx)<.04?'以垂直為主':'往畫面'+(z.dx>0?'右':'左')+'方','從第 '+sec5(z.release)+' 到第 '+sec5(z.end)+'。'+(ball.some((p,i)=>i&&p[0]-ball[i-1][0]>.24)?'中途有一段看不到球。':''));
  if(jumped){
   let d=valid(body)?'出手比身體最高點'+(near?'只差約 '+time(Math.abs(rel-body)):(rel>body?'晚':'早')+'約 '+time(Math.abs(rel-body)))+'。':'看不清身體最高點。';
-  row('出手時的身體','跳起傳球','離地後約 '+time(rel-lift)+'出手'+(valid(down)?'，空中共約 '+time(down-lift):'')+'。'+d)
+  row('出手時的身體','跳起傳球','離地後約 '+time(Math.max(0,rel-lift))+'出手'+(valid(down)?'，空中共約 '+time(down-lift):'')+'。'+d)
  }else row('出手時的身體','未偵測到起跳','可能是站傳，或腳部太小、被遮擋。站傳時重點看出手點是否穩定。');
  let tip=z?.cut?'鏡頭請拉遠或放低，保留整段弧線，才能比較每一傳的高度。':jumped&&valid(body)&&!near?(rel>body?'出手偏晚，身體已在下降。試早一點迎球，在最高點觸球出手。':'出手偏早，身體還在上升。起跳後稍等一刻，在最高點出手，令攔網更難判斷。'):valid(up)?'同一位置連傳 5 球，逐球回看最高點時間，相差越小代表弧度越穩定。':'用側面或後方固定鏡頭，拍下一傳到球到達攻手。';
  let note=make(box,'div',null,'next5');make(note,'strong','下一球試試');make(note,'p',tip);
@@ -1432,8 +1639,8 @@ function plainSet5(box,strip,times){
  make(box,'small','Stark Volleyball · Design by Dennis Chung','credit5')
 }
 function overlay5(t,xy,unit,ring){
- let a=data.auto5;if(!a)return;
- if(!['f1','f2','f3'].some(k=>bio().p[k]))for(let [j,p] of a.steps.entries())if(Math.abs(p[0]-t)<.09){
+ let a=data.auto5;
+ if(a&&!['f1','f2','f3'].some(k=>bio().p[k]))for(let [j,p] of a.steps.entries())if(Math.abs(p[0]-t)<.09){
  let pt=xy([p[1]*v.videoWidth,p[2]*v.videoHeight]);ring(pt,19*unit,gold);
  ctx.fillStyle=gold;ctx.font='bold '+24*unit+'px system-ui';ctx.fillText(String(j+1),pt[0]+24*unit,pt[1]+8*unit)
  }
@@ -1447,7 +1654,654 @@ $('expert5').onclick=()=>{
  refresh()
 };
 $('replay5').onclick=()=>{$('speed').value='.25';setLoop(true);seek(range()[0]);play()};
+let jobs=[],job=null,pendingFiles=[],batch=false,advancing=false,runNumber=0,showPose=true,groundMode=false,cornerList=[],preset='all',indexing=false;
+const tick3=()=>new Promise(r=>setTimeout(r,10)),cap3=k=>k==='setter'?'二傳手':'攻擊手',stat3=(s)=>{say('jobStatus',s);setStatus(s)};
+function chooseFiles(list){
+ if(!list.length||busy||recording||batch||scanning||$('roles').open)return;
+ pendingFiles=Array.from(list);v.pause();say('pending',pendingFiles.length>1?pendingFiles.length+' 段影片，將依次分析':pendingFiles[0].name);
+ say('roleTitle','這次要分析誰？');$('roles').showModal();$('closeRoles').focus()
+}
+function beginRole(k){
+ if(!$('roles').open)return;
+ $('roles').close();
+ if(jobs.length&&!confirm('開始新一組會移除本次影片與未儲存的記錄。已存入球員檔案的結果會保留。繼續？'))return;
+ closeCompare();role=k;runNumber++;batch=true;jobs=pendingFiles.map((file,i)=>({file,i,name:file.name,results:[],state:'等候',choice:{},person:{},ground:null,unlinked:{},start:0,full:$('long3').checked}));
+ pendingFiles=[];openJob(jobs[0])
+}
+function openJob(j){
+ if(!j||busy||recording)return;limit3=null;
+ stash();job=j;groundMode=false;cornerList=[];autoCache=null;job.state=j.ready?'完成':'讀取中';
+ openVideo(j.file);paintGround();roleAsked=true;roleUI();jobBar()
+}
+function stash(){
+ if(!job||!data)return;if(active>=0&&results[active]){results[active].bank[role]=data;job.choice[role]=results[active]}else job.unlinked[role]=data
+}
+function jobBar(){
+ let sel=$('jobPick');sel.replaceChildren();
+ for(let j of jobs)sel.add(new Option((j.i+1)+' · '+j.name+'  /  '+j.state,j.i));sel.value=job?.i??0;
+ $('jobnav').hidden=!job;sel.disabled=batch||scanning||indexing;
+ for(let id of ['roleBtn','open','fullscan','scan','near','seed','save','restore','expert5','duo','cardBtn','addResult','batchSave','movie','roleTop'])$(id).disabled=batch||scanning||indexing;
+ $('stop').hidden=!(batch||scanning||indexing);
+ $('clips').inert=batch||scanning||indexing;
+ say('jobCount',jobs.length>1?'共 '+jobs.length+' 段':'本機影片')
+}
+function advance(j){
+ if(j!==job)return;
+ j.ready=true;j.state=j.failed?'讀取失敗':j.results.length?'完成':'未找到球路';jobBar();
+ if(!batch)return;
+ let next=jobs[j.i+1];if(next){openJob(next);return}
+ batch=false;jobBar();let first=jobs.find(x=>x.results.some(r=>good3(r,role)))||jobs.find(x=>x.results.length)||jobs[0];
+ if(jobs.length>1&&first!==job)openJob(first);
+}
+function switchRole(){
+ if(scanning||batch||busy||recording||indexing||!job)return;
+ stash();v.pause();setLoop(false);role=isSet()?'attack':'setter';closeExpert();roleAsked=true;active=-1;data=clean();data.label=job.name;history=[];renderJob()
+}
+function closeExpert(){document.body.classList.remove('expert');say('expert5','進階分析與修正');$('edit').open=false;pen='';guideText='';disarm();modeSet(2);focus=false;groundMode=false}
+$('roleBtn').onclick=switchRole;
+$('jobPick').onchange=()=>{if(!batch&&!scanning)openJob(jobs[+$('jobPick').value])};
+$('closeRoles').onclick=()=>$('roles').close();
+$('upload').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('open').click()}};
+$('open').onchange=e=>{chooseFiles(e.target.files);e.target.value=''};
+document.ondrop=e=>{e.preventDefault();$('drop').classList.remove('hover');chooseFiles(e.dataTransfer.files)};
+function label3(j,r){return j.name.replace(/\.[^.]+$/,'').slice(-32)+' · '+(r.idx+1)}
+function good3(r,k){return k==='attack'?!!r.attack:!!r.pass}
+function ranked3(j,k){return j.results.slice().sort((a,b)=>Number(good3(b,k))-Number(good3(a,k))||Number(!!b.attack)-Number(!!a.attack)||b.rank-a.rank||a.a.t-b.a.t)}
+function actionData(j,r,k){
+ if(r.bank[k])return r.bank[k];
+ const setter=k==='setter',d={...clean(),role:k,bio:freshBio(),label:label3(j,r),est:[],paths:[[],r.track.map(p=>[p.t,p.x*j.w/r.w,p.y*j.h/r.h])]};
+ const z=setter?r.setterMotion:r.attack;
+ if(setter&&r.pass||!setter&&r.attack){d.est.push(0);d.events[0]=r.a.t}
+ if(r.attack){d.est.push(2);d.events[2]=r.b.t}
+ if(setter&&r.pass){d.set5=set5(r);d.set5.partner=r.attack?.lift??null}
+ if(z){d.pose=z.pose||[];
+ let {lift,down,peak,pace,brake,steps,path}=z;
+ if(setter){pace=null;brake=null;steps=[]}
+ d.auto5={lift,down,peak,pace,brake,steps};
+ if(valid(lift)&&lift<(setter?r.a:r.b).t){d.events[1]=lift;d.est.push(1)}
+ if(valid(down)&&down>(setter?r.a:r.b).t){d.events[4]=down;d.est.push(4)}
+ d.paths[0]=path.map(([t,x,y])=>[t,x*j.w,y*j.h])
+ }else if(setter&&r.pass&&r.stand?.length)d.paths[0]=r.stand.map(([t,x,y])=>[t,x*j.w,y*j.h]);
+ return r.bank[k]=d
+}
+function prepareRoutes(L){
+ for(let r of L){
+ let {a,b,h,w,track:T}=r;
+ r.bank={};r.idx=L.indexOf(r);
+ let prior=L.filter(q=>q!==r&&q.track.length>2&&a.t>=q.b.t-.01&&a.t-q.b.t<.24&&Math.hypot(a.x-q.b.x,a.y-q.b.y)<w*.13&&q.b.y-q.track.at(-3).y>h*.02).sort((p,q)=>q.b.t-p.b.t)[0];
+ r.feed=prior?prior.track.filter(p=>p.t<a.t-.01).slice(-8):[];
+ let rises=T.slice(1,5).some(p=>p.y<a.y-.04*h),falls=T.slice(-5,-1).some(p=>p.y<b.y-.04*h);
+ r.arc=!r.partial&&rises&&falls&&b.t-a.t>.32&&a.y<h*.72&&b.y<h*.72;
+ r.rank=(r.arc?2:0)+(r.feed.length ? .6 : 0)+Math.min(1,r.quality)+Math.abs(a.x-b.x)/w;
+ }
+}
+async function enrich3(L,id){
+ prepareRoutes(L);
+ let order=L.filter(r=>r.arc).sort((a,b)=>b.rank-a.rank);
+ for(let [i,r] of order.entries()){
+ if(id!==token)return;
+ stat3('影片 '+(job.i+1)+' / '+jobs.length+'　·　核對傳球與起跳 '+(i+1)+' / '+order.length);
+ await tick3();if(id!==token)return;
+ r.attack=await readJump5(r,id);if(id!==token)return;
+ if(r.attack&&!r.feed.length&&(r.attack.score<1.32||!r.attack.steps.length&&(!valid(r.attack.lift)||r.b.t-r.attack.lift<.2)))r.attack=null;
+ if(r.attack||r.feed.length||i===0){
+ r.setterMotion=await readJump5({...r,b:r.a},id);
+ if(id!==token)return;
+ if(r.setterMotion&&r.setterMotion.lift==null)r.setterMotion=null;
+ }
+ r.pass=!!(r.attack||r.setterMotion||(r.feed.length>=2&&r.a.y<r.h*.54&&r.b.y<r.h*.62));
+ if(r.pass&&!r.setterMotion&&autoCache?.id===id)r.stand=followSetter(r,autoCache.frames,autoCache.start)
+ }
+ // A route arriving at a setter is usually a reception, not a second spike.
+ for(let r of order){
+ let next=order.find(q=>q!==r&&q.attack&&q.feed?.length&&Math.abs(q.a.t-r.b.t)<.17&&Math.hypot(q.a.x-r.b.x,q.a.y-r.b.y)<r.w*.096);
+ if(next&&(!r.attack||!r.attack.steps.length)){r.attack=null;r.pass=false;r.setterMotion=null}
+ if(!r.attack&&(!r.feed.length||!r.setterMotion&&r.b.t>job.duration-.1))r.pass=false;
+ }
+ // Avoid counting the same contact in overlapping trajectories.
+ let seen=[];for(let r of order){if(seen.some(p=>Math.abs(r.a.t-p.a.t)<.18||Math.abs(r.b.t-p.b.t)<.15)){r.attack=null;r.pass=false;r.setterMotion=null}else if(r.pass)seen.push(r)}
+}
+function followSetter(r,F,start){
+ let w=r.w>>1,h=r.h>>1,k=Math.round(15*(r.a.t-start)),rad=Math.max(3,Math.round(h*.034));
+ if(!F[k-2]||!F[k+2])return [];
+ let list=[];
+ for(let dy=1.8;dy<5.8;dy+=.7)for(let dx=-2;dx<2.5;dx+=.7){
+ let x=Math.round(r.a.x/2+rad*dx),y=Math.round(r.a.y/2+rad*dy);
+ if(y+rad>=h||x<rad||x>=w-rad)continue;
+ let pts=[[start+k/15,x/w,y/h]],m=0,corr=0;
+ for(let dir of [-1,1]){let u=x,z=y,vx=0,vy=0;for(let s=1;s<=8;s++){
+ let j=k+s*dir;if(!F[j])break;let p=match(F[j-dir],F[j],w,h,u,z,vx,vy,rad,rad+2);if(!p)break;
+ vx=p.x-u;vy=p.y-z;u=p.x;z=p.y;m+=Math.hypot(vx,vy);corr+=p.corr;
+ pts.push([start+j/15,u/w,z/h])
+ }}
+ if(pts.length>=6&&m>=rad*.75&&pts.some(p=>p[0]<r.a.t-.11)&&pts.some(p=>p[0]>r.a.t+.11))list.push({pts,s:corr-.4*Math.abs(dx)+Math.min(m/rad,2)})
+ }
+ return list.sort((a,b)=>b.s-a.s)[0]?.pts.sort((a,b)=>a[0]-b[0])||[]
+}
+function renderJob(){
+ let j=job;if(!j)return;limit3=null;roleAsked=true;results=ranked3(j,role);active=-1;
+ $('clips').replaceChildren();let n=results.filter(r=>good3(r,role)).length;
+ results.forEach((r,i)=>{let txt=good3(r,role)?(isSet()?r.setterMotion?'跳傳':'二傳':'進攻'):'待核對';
+ let b=button($('clips'),txt+' '+sec5(isSet()||!r.attack?r.a.t:r.b.t),()=>useClip(i));b.classList.toggle('weak',!good3(r,role))});
+ stat3(j.failed?'無法解碼，請選用 H.264 MP4。':n?'找到 '+n+' 段'+(isSet()?'二傳':'進攻')+'，其餘球路可自行核對。':'沒有足夠證據確認動作，保留可見球路。');
+ if(!results.length){data=j.unlinked[role]||clean();data.label=j.name;scanMessage=j.failed?'未能開啟影片':'未能確認球路';refresh();jobBar();return}
+ useClip(Math.max(0,results.indexOf(j.choice[role])));jobBar()
+}
+function useClip(i){
+ let r=results[i];if(!r||busy||recording)return;stash();active=i;job.choice[role]=r;data=actionData(job,r,role);
+ pen='';guideText='';history=[];focus=false;mode=2;setLoop(false);v.pause();disarm();scanMessage='';
+ Array.from($('clips').children).forEach((b,j)=>b.classList.toggle('sel',i===j));
+ refresh();seek(isSet()?r.a.t:(data.events[2]??r.b.t));say('msg',good3(r,role)?'已自動標記 · 估算結果':'球路待核對')
+}
+async function onMeta(){
+ let j=job;if(!j)return;j.w=v.videoWidth;j.h=v.videoHeight;j.duration=v.duration;
+ $('scrub').max=v.duration;v.playbackRate=.25;roleAsked=true;
+ if(j.ready){renderJob();if(j.autoplay){j.autoplay=false;v.addEventListener('loadeddata',()=>$('replay5').click(),{once:true})}return}
+ j.state='分析中';jobBar();await scan(j.full)
+}
+v.onloadedmetadata=onMeta;
+v.onerror=()=>{if(!job)return;halt();job.failed=true;job.results=[];renderJob();advance(job)};
+$('stop').onclick=()=>{batch=false;halt();indexing=false;if(job){job.state='已停止';renderJob()}scanMessage='已停止分析';stat3('已停止，可選擇影片繼續。');jobBar()};
+function roleUI(){
+ const set=isSet();say('roleBtn',cap3(role)+' · 切換位置');document.body.classList.toggle('setting',set);document.body.classList.toggle('setter',set);
+ Array.from($('issue').options).slice(1).forEach((o,i)=>o.textContent=issueText[set?'setter':'attack'][i]);
+}
+function syncJobs(){if(job){jobBar();$('jobPick').value=job.i}}
+function summaryList(){
+ let L=[];for(let j of jobs)for(let r of j.results)if(good3(r,role)&&valid(actionData(j,r,role).events[isSet()?0:2]))L.push({j,r,d:actionData(j,r,role),key:j.i+'-'+r.idx});
+ return L.sort((a,b)=>a.j.i-b.j.i||a.r.a.t-b.r.a.t)
+}
+function goHighlight(item){
+ if(!item)return;
+ if(item.j===job)useClip(results.indexOf(item.r));
+ else{item.j.choice[role]=item.r;openJob(item.j)}
+}
 
+
+const profiles=[
+ ['attack','攻擊手','ATTACKER','看三步助跑、起跳節奏和擊球時機。','<circle cx="36" cy="21" r="5"/><path d="M35 29L29 42L14 48L9 56M29 42L42 48L52 44M33 31L21 25L26 14M34 30L46 18L52 8"/><path class="motion" d="M52 21L58 15M55 27L64 19"/>'],
+ ['setter','二傳手','SETTER','看出手方向、球路和接應時間。','<circle cx="35" cy="26" r="5"/><path d="M35 34L34 48L22 60M34 48L46 58M34 35L20 25L27 15M36 35L50 25L44 15"/><path class="motion" d="M46 7Q56 5 64 11"/>']
+];
+for(let [key,name,eng,desc,art] of profiles){
+ for(let parent of ['takes','pickCards']){
+ let pick=parent==='pickCards',el=make($(parent),pick?'button':'article',null,'roleTile');
+ el.innerHTML='<svg aria-hidden="true" viewBox="0 0 70 70" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">'+art+'<circle fill="#ff3047" stroke="none" cx="'+(key==='attack'?60:35)+'" cy="8" r="6"/></svg>';
+ let div=make(el,'div'),heading=make(div,'div',name,'roleName');make(heading,'span',eng);make(div,'span',desc,'roleCopy');
+ if(pick){el.id=key+'Mode';el.setAttribute('aria-label',name);el.onclick=()=>beginRole(key)}
+ }
+}
+
+function tracePlot(host,f){
+ const NS='http://www.w3.org/2000/svg';
+ function el(parent,n,attrs){let tag=document.createElementNS(NS,n);for(let [k,v] of Object.entries(attrs))tag.setAttribute(k,v);parent.append(tag);return tag}
+ let svg=el(host,'svg',{class:'setPlot',viewBox:'0 0 360 119',role:'img','aria-label':'畫面中的排球位置，虛線是來球，紅線是出球。球路中斷處留空'});
+ for(let i of [120,240])el(svg,'path',{d:'M'+i+' 8v80',stroke:'#777','stroke-dasharray':'2 5',opacity:'.66'});
+ for(let [i,s] of ['左側','中間','右側'].entries())el(svg,'text',{x:i*120+60,y:109,fill:'#aaa','text-anchor':'middle','font-size':11}).textContent=s;
+ const point=p=>[9+p[1]/v.videoWidth*342,8+p[2]/v.videoHeight*86];
+ for(let list of [f.feed,f.pts]){
+ if(!list.length)continue;
+ let incoming=list===f.feed;let path='';
+ list.forEach((p,i)=>{path+=(!i||p[0]-list[i-1][0]>.24?'M':'L')+point(p).join(' ')});
+ el(svg,'path',{d:path,fill:'none',stroke:incoming?'#ddd':'#ff3449','stroke-width':incoming?2:3,'stroke-dasharray':incoming?'4 4':'none',class:incoming?'pale':''})
+ }
+ for(let p of [f.a,f.b]){let [cx,cy]=point(p);el(svg,'circle',{cx,cy,r:4.5,stroke:'#ff354d','stroke-width':2.5,fill:p===f.a?'white':'#ff354d'})}
+}
+
+// Offline 2-D articulated fitting. Sample temporal foreground on candidate bones.
+// Coordinates of a limb are only emitted if both links have enough image support.
+function solvePose(path,F,start,w,h,D,floor,refY,contact){
+ let out=[],last=null,I=path.map(p=>Math.round((p[0]-start)*15));if(!I.length)return out;
+ let samples=[];for(let j=I[0]-7;j<=I.at(-1)+8;j+=3)if(F[j])samples.push(F[j]);
+ if(samples.length<5)return out;
+ let bg=new Uint8Array(w*h),tmp=[],minx=Math.max(0,Math.floor(Math.min(...path.map(p=>p[1]*w))-10*D)),maxx=Math.min(w,Math.ceil(Math.max(...path.map(p=>p[1]*w))+10*D));
+ for(let y=0;y<h;y++)for(let x=minx;x<maxx;x++){let i=y*w+x;tmp=samples.map(a=>a[i]);tmp.sort((a,b)=>a-b);bg[i]=tmp[tmp.length>>1]}
+ const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+ for(let [t,X,Y] of path){
+ let K=Math.round((t-start)*15),frame=F[K];if(!frame)continue;
+ let cx=Math.round(X*w),cy=Math.round(Y*h),size=clamp((floor-refY)*1.6||D*7,D*4.8,D*10);
+ let heat=(x,y)=>{x=Math.round(x);y=Math.round(y);if(x<1||y<1||x>=w-1||y>=h-1)return 0;let i=y*w+x;return clamp((Math.abs(frame[i]-bg[i])-13)/42,0,1)};
+ function thick(x,y){return (heat(x,y)*2+heat(x-1,y)+heat(x+1,y)+heat(x,y+1)+heat(x,y-1))/6}
+ function ridge(y,expected,r){
+ let x0=Math.round(expected),pick=null,best=.27;
+ for(let x=x0-r;x<=x0+r;x++){let val=(thick(x,y)+thick(x+1,y)+thick(x-1,y))/3-.24*Math.abs(x-x0)/r;if(val>best){best=val;pick=[x,y]}}return pick
+ }
+ let top=cy,bottom=cy;
+ for(let s of [-1,1]){let blank=0;for(let j=0;j<size*.83;j++){
+ let y=cy+j*s;if(!ridge(y,cx,D+2)){if(++blank>2)break}else{blank=0;if(s<0)top=y;else bottom=y}
+ }}
+ if(bottom-top<size*.33)continue;
+ let sy=Math.round(clamp(top+size*.15,cy-size*.31,cy)),sh=ridge(sy,cx,D+2),hip=ridge(sy+Math.round(size*.30),cx,D+2);
+ if(!sh||!hip||dist(sh,hip)<size*.2||dist(sh,hip)>size*.45)continue;
+ function evidence(a,b){let s=0;for(let n=1;n<=6;n++){let f=n/6;s+=thick(a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f)}return s/6}
+ if(evidence(sh,hip)<.42)continue;
+ let points=[sh,hip],limbs=[];
+ for(let leg of [true,false])for(let side of [-1,1]){
+ let base=leg?hip:sh,root=[base[0]+side*size*(leg?.051:.088),base[1]],L=size*(leg?.223:.166),best=.49,sel=null,idx=limbs.length;
+ if(thick(...root)<.17){limbs.push(null);continue}
+ for(let a=leg?-.38:-1.57;a<=(leg?1.1:1.61);a+=.17){
+ let m=[root[0]+L*side*(leg?Math.sin(a):Math.cos(a)),root[1]+L*(leg?Math.cos(a):Math.sin(a))],e1=evidence(root,m);if(e1<.38)continue;
+ for(let b=a-2.16;b<a+2.19;b+=.18){
+ if(leg&&Math.abs(b)>1.44)continue;
+ let z=[m[0]+L*side*(leg?Math.sin(b):Math.cos(b)),m[1]+L*(leg?Math.cos(b):Math.sin(b))];
+ if(!leg&&(z[0]-root[0])*side<-.05*size||leg&&(z[0]-hip[0])*side<-.045*size||thick(...z)<.17)continue;
+ let e2=evidence(m,z);if(e2<.37)continue;
+ let prior=last?.limbs[idx],loss=0;
+ if(prior)loss=.075*Math.min(2,Math.hypot(z[0]-root[0]-prior[2][0]+prior[0][0],z[1]-root[1]-prior[2][1]+prior[0][1])/L);
+ let s=(e1+e2)*.5-.032*Math.abs(b-a)-loss;
+ if(!leg&&Math.abs(t-contact[0])<.10)s+=.1*Math.max(0,1-dist(z,contact.slice(1))/L);
+ if(!leg&&Math.abs(z[0]-sh[0])<size*.13&&z[1]>sy)s-=.16;
+ if(s>best){best=s;sel=[root,m,z]}
+ }}
+ limbs.push(sel)
+ }
+ if(!limbs.some(Boolean))continue;
+ last={limbs};let norm=([x,y])=>[+(x/w).toFixed(5),+(y/h).toFixed(5)];
+ out.push({t,body:points.map(norm),limbs:limbs.map(L=>L&&L.map(norm))})
+ }
+ return out
+}
+function poseAt(t,d=data){let frames=d.pose||[],best=null,bound=.073;for(let f of frames){let dt=Math.abs(f.t-t);if(dt<bound){best=f;bound=dt}}return best}
+function deg3(P,W,H){
+ if(!P)return null;let [a,b,c]=P,x=(a[0]-b[0])*W,y=(a[1]-b[1])*H,u=(c[0]-b[0])*W,vv=(c[1]-b[1])*H;
+ let mag=Math.hypot(x,y)*Math.hypot(u,vv);return mag?Math.round(Math.acos(clamp((x*u+y*vv)/mag,-1,1))*180/Math.PI/5)*5:null
+}
+function paintPose(t,xy,unit,line,ring){
+ let r=results[active];
+ if(isSet()&&r?.feed?.length&&t<r.a.t+1.8){
+ let feed=r.feed.map(p=>[p.t,p.x*v.videoWidth/r.w,p.y*v.videoHeight/r.h]);
+ for(let [j,p] of feed.entries())if(j&&p[0]<=t&&p[0]-feed[j-1][0]<.24)line(xy(feed[j-1].slice(1)),xy(p.slice(1)),'white',true,3)
+ }
+ let f=showPose&&poseAt(t);if(!f)return;let screen=([x,y])=>xy([x*v.videoWidth,y*v.videoHeight]);
+ let nodes=[...f.body],lab=null;
+ ctx.save();ctx.lineCap='round';ctx.shadowColor='#000';ctx.shadowBlur=4;
+ function bone(a,b){line(screen(a),screen(b),'#101013cc',false,6);line(screen(a),screen(b),'#ff3650',false,3)}
+ bone(...f.body);
+ for(let [k,L] of f.limbs.entries())if(L){
+ bone(f.body[k<2?1:0],L[0]);bone(L[0],L[1]);bone(L[1],L[2]);nodes.push(...L);
+ if(!lab||k===2)lab=[screen(L[1]),deg3(L,v.videoWidth,v.videoHeight),k<2?'膝':'肘']
+ }
+ for(let p of nodes){ctx.beginPath();ctx.arc(...screen(p),3.4*unit,0,Math.PI*2);ctx.fillStyle='white';ctx.fill()}
+ if(lab&&valid(lab[1])&&focus){let [[x,y],a,n]=lab;ctx.fillStyle='#111d';ctx.fillRect(x+8,y-26,106,30);ctx.fillStyle='white';ctx.font='bold 16px system-ui';ctx.fillText(n+' 約 '+a+'°',x+13,y-5)}
+ ctx.restore()
+}
+function validatePose(P){
+ const point=p=>Array.isArray(p)&&p.length===2&&p.every(x=>valid(x)&&x>=0&&x<=1);
+ return !P||Array.isArray(P)&&P.length<240&&P.every(f=>valid(f.t)&&Array.isArray(f.body)&&f.body.length===2&&f.body.every(point)&&Array.isArray(f.limbs)&&f.limbs.length===4&&f.limbs.every(L=>!L||Array.isArray(L)&&L.length===3&&L.every(point)))
+}
+
+let book={people:[],rows:[]},memoryOnly=false,editPid='',selected=[],noticeTimer,workingTab='session';
+const dbName='stark.volleyball.book3',byID=id=>book.people.find(p=>p.id===id),uid3=()=>Date.now().toString(36)+'-'+Math.random().toString(36).slice(2),today3=()=>{let d=new Date();return new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,10)},personLabel=id=>{let p=byID(id);return p?(p.no?'#'+p.no+'　':'')+p.name:'未指定球員'},avg=a=>{a=a.filter(valid);return a.length?a.reduce((s,n)=>s+n,0)/a.length:null},time3=t=>valid(t)?sec5(t):'未能判斷',rate3=(L,key)=>{let w=L.filter(r=>valid(r[key]));return w.length?[w.filter(r=>Math.abs(r[key])<=.1).length,w.length].join(' / '):'資料不足'};
+function notify3(msg){clearTimeout(noticeTimer);let host=document.querySelector('dialog[open]')||document.body;host.append($('toast3'));say('toast3',msg);$('toast3').hidden=false;noticeTimer=setTimeout(()=>$('toast3').hidden=true,3800)}
+function validBook(x){
+ if(!x||!Array.isArray(x.people)||!Array.isArray(x.rows)||x.people.length>1000||x.rows.length>50000)return false;
+ let st=a=>typeof a==='string'&&a.length<300;
+ return x.people.every(p=>p&&[p.id,p.name,p.no,p.spot,p.arm,p.height].every(st))&&x.rows.every(r=>r&&[r.id,r.pid,r.name,r.day,r.kind,r.role].every(st)&&['attack','setter'].includes(r.role)&&/^\d{4}-\d\d-\d\d$/.test(r.day)&&['flight','delay','diff','rise','gap1','gap2','move','x','y','late','wait','arm','drift'].every(k=>r[k]==null||valid(r[k])))
+}
+try{let old=JSON.parse(localStorage.getItem(dbName));if(validBook(old))book=old}catch{memoryOnly=true}
+function persist(){
+ try{localStorage.setItem(dbName,JSON.stringify(book));memoryOnly=false}catch{memoryOnly=true}
+ storageInfo()
+}
+function storageInfo(){say('storageNote',(memoryOnly?'目前只存於這個分頁，請匯出備份。':'資料保存在本機瀏覽器。')+' 共 '+book.people.length+' 位球員，'+book.rows.length+' 球。')}
+function pop3(id){if(busy||recording)return;v.pause();if(!$(id).open)$(id).showModal()}
+function options3(id,L,value){let sel=$(id);sel.replaceChildren();for(let [v,n] of L)sel.add(new Option(n,v));if(L.some(x=>x[0]===value))sel.value=value}
+function playerOptions(){return [['','未指定球員'],...book.people.map(p=>[p.id,personLabel(p.id)])]}
+const kinds=['未分球種','A 快攻','B 快攻','拉開球','修正球','後排攻擊','其他'];
+function inputs3(){
+ if(!data)return;$('slowFactor').value=data.bio?.n?.factor||1;options3('athlete',playerOptions(),data.owner||'');options3('kind3',kinds.map(x=>[x,x]),data.kind||kinds[0]);$('day3').value=data.day||today3();say('linked',data.owner&&byID(data.owner)?'歸檔對象　'+personLabel(data.owner)+' · '+cap3(role):'球衣號碼不會自動辨認。可先分析，確認球員後再歸檔。')
+}
+$('athlete').onchange=e=>{data.owner=e.target.value;refresh()};$('day3').onchange=e=>data.day=e.target.value||today3();$('kind3').onchange=e=>{data.kind=e.target.value;refresh()};
+$('slowFactor').onchange=e=>{bio().n.factor=clamp(Number(e.target.value)||1,1,16);refresh()};
+function metrics3(d,j,r){
+ let [pass,lift,hit,,land]=d.events,a=d.auto5,up=d.set5?.apex,peak=d.bio?.p?.peak?.[0]??a?.peak,F=d.bio?.n?.factor||1,steps=['f1','f2','f3'].map(k=>d.bio?.p?.[k]?.[0]);
+ if(!steps.some(valid))steps=a?.steps?.map(p=>p[0])||[];
+ let set=d.role==='setter',target=set?pass:hit,dt=(a,b)=>valid(a)&&valid(b)&&a>=b?(a-b)/F:null;
+ let c=valid(target)&&d.pose?.length?poseAt(target,d):null;
+ let start=d.paths[0][0],end=d.paths[0].at(-1);
+ let drift=valid(land)&&start&&end&&valid(lift)?Math.abs(end[1]-(d.paths[0].find(p=>p[0]>=lift)?.[1]??start[1]))/j.w:null;
+ let x=valid(pass)&&d.paths[1].length?d.paths[1][0][1]/j.w:null,y=valid(pass)&&d.paths[1].length?d.paths[1][0][2]/j.h:null;
+ let arm=c?[...c.limbs.slice(2)].filter(Boolean).sort((a,b)=>a[2][1]-b[2][1])[0]:null;
+ let pre=set?d.paths[0].filter(p=>p[0]<=pass&&p[0]>=pass-.33):[];
+ return {id:[d.owner||'',d.role,d.day||today3(),j.name,j.file.size,Math.round((r?.a.t??target??0)*100)].join('/'),pid:d.owner||'',role:d.role,name:j.name.slice(-150),day:d.day||today3(),kind:d.kind||kinds[0],rise:dt(up,pass),flight:dt(land,lift),delay:dt(target,lift),wait:dt(hit,pass),diff:valid(peak)&&valid(target)&&valid(lift)&&target>=lift&&(!valid(land)||target<=land)?(target-peak)/F:null,gap1:dt(steps[1],steps[0]),gap2:dt(steps[2],steps[1]),move:a?.pace??null,x,y,arm:deg3(arm,j.w,j.h),drift,late:pre.length>=3?Math.abs(pre[0][1]-pre.at(-1)[1])/j.w:null}
+}
+function storeRows(items){
+ let count=0,skipped=0;
+ for(let {d,j,r} of items){
+ if(!byID(d.owner)||!valid(d.events[d.role==='setter'?0:2])){skipped++;continue}
+ let entry=metrics3(d,j,r),idx=book.rows.findIndex(p=>p.id===entry.id);
+ if(idx>=0)book.rows[idx]=entry;else book.rows.push(entry);count++
+ }
+ persist();notify3((count?'已儲存或更新 '+count+' 球。':'')+(skipped?'略過 '+skipped+' 球，請先指定球員和確認動作。':'')+(memoryOnly?'請匯出備份。':''))
+}
+$('addResult').onclick=()=>{if(!book.people.length)return showTab('players');storeRows([{d:data,j:job,r:results[active]}])};
+$('batchSave').onclick=()=>{let a=summaryList();if(!a.length)return notify3('尚未找到可歸檔的精華。');storeRows(a)};
+function groupRows(L,key){let M=new Map();for(let a of L){let k=a[key];if(!M.has(k))M.set(k,[]);M.get(k).push(a)}return [...M]}
+function table3(parent,headers,rows){
+ let wrap=make(parent,'div',null,'wrap3'),tab=make(wrap,'table');let h=make(tab,'tr');for(let str of headers)make(h,'th',str);
+ for(let row of rows){let tr=make(tab,'tr');for(let val of row){let c=make(tr,'td');if(typeof val==='function')val(c);else c.textContent=val??'—'}}
+}
+function tiles3(parent,values){let list=make(parent,'div',null,'tGrid');for(let [h,t] of values){let d=make(list,'div');make(d,'small',h);make(d,'b',t)}}
+function recap3(host,L,k){
+ let set=k==='setter',a=x=>time3(avg(L.map(r=>r[x])));
+ tiles3(host,[['有效片段',L.length+' 球'],[set?'出手至球到頂':'起跳至擊球',a(set?'rise':'delay')],['傳到擊球',a('wait')],[set?'接近最高點出手':'接近最高點擊球',rate3(L,'diff')]]);
+ make(host,'small','平均值只計有讀數的片段。只計看清起跳的片段，觸球與身體最高點相差 0.1 秒內算接近。')
+}
+function advice3(L,host,k){
+ let list=[],add=(field,test,txt)=>{let a=L.filter(x=>valid(x[field])),n=a.filter(test).length;if(n>=2)list.push([n,n+' / '+a.length+' 球'+txt])};
+ add('diff',r=>r.diff>.1,k==='setter'?'在身體下降時出手。用同一種跳傳練習提早迎球，再比較出手時機。':'在身體下降時擊球。用相同高度的二傳，比較稍晚起跳後的擊球時機。');
+ add('diff',r=>r.diff<-.1,'在身體上升時觸球。回看是否趕球，試稍早移動到位。');
+ if(k==='attack'){add('gap2',r=>valid(r.gap1)&&r.gap2-r.gap1>.13,'最後兩步相隔較久。用慢、快、收步的口令做三步空跑，再配合二傳。');add('drift',r=>r.drift>.08,'落地前橫向移動較大。從側面重拍，比較收步後的起跳方向。')}
+ else{add('late',r=>r.late>.035,'出手前仍在橫移。用固定目標練習先到球下方，再向目標出手。');
+ for(let [kind,G] of groupRows(L,'kind')){let R=G.map(r=>r.rise).filter(valid);if(R.length>=3&&Math.max(...R)-Math.min(...R)>.2)list.push([R.length,kind+'的 '+R.length+' 球到頂時間相差最多 '+sec5(Math.max(...R)-Math.min(...R))+'。固定傳球目標，連傳五球再比較。'])}}
+ make(host,'h3','下一次訓練');if(!list.length)make(host,'p',L.length<3?'用相同機位及球種記錄至少三球，再看重複出現的動作。':'暫未找到重複偏差。保持同一個目標和拍攝角度，再做一組五球。');
+ list.sort((a,b)=>b[0]-a[0]).slice(0,3).forEach(([,t])=>make(host,'p',t,'next5'))
+}
+function session3(){
+ let host=$('roll');host.replaceChildren();let L=summaryList();selected=[];
+ if(!L.length){make(host,'p','目前沒有已確認的精華，請先選擇影片或切換位置。');return}
+ let calc=L.map(i=>metrics3(i.d,i.j,i.r));recap3(host,calc,role);
+ let controls=make(host,'div',null,'buttons'),apply=make(controls,'select');apply.setAttribute('aria-label','整批球員');for(let [v,n] of playerOptions())apply.add(new Option(n,v));
+ button(controls,'指定給未分配的片段',()=>{if(!apply.value)return notify3('請先選擇球員。');for(let {d} of L)if(!byID(d.owner))d.owner=apply.value;session3();inputs3()});
+ let compare=button(controls,'比較兩球（0 / 2）',()=>{if(selected.length!==2)return notify3('勾選兩球後即可同步比較。');$('club').close();dual3(...selected)});
+ table3(host,['比較','影片與時刻','球員','球種',isSet()?'球到頂':'起跳至擊球','回看'],L.map((it,i)=>[c=>{let pick=make(c,'input');pick.type='checkbox';pick.setAttribute('aria-label','比較第 '+(i+1)+' 球');pick.onchange=()=>{if(pick.checked&&selected.length>=2){pick.checked=false;return}selected=selected.filter(p=>p!==it);if(pick.checked)selected.push(it);compare.textContent='比較兩球（'+selected.length+' / 2）'}},c=>{it.pic=make(c,'img');it.pic.hidden=true;it.pic.alt=cap3(role)+'觸球畫面';it.pic.style.cssText='width:150px;border-radius:6px';make(c,'div',it.j.name.slice(-23)+' · '+sec5(it.d.events[isSet()?0:2]))},c=>{let s=make(c,'select');for(let [v,n] of playerOptions())s.add(new Option(n,v));s.value=it.d.owner||'';s.onchange=()=>{it.d.owner=s.value;inputs3();session3()}},c=>{let s=make(c,'select');for(let k of kinds)s.add(new Option(k,k));s.value=it.d.kind||kinds[0];s.onchange=()=>{it.d.kind=s.value;inputs3();session3()}},time3(isSet()?calc[i].rise:calc[i].delay),c=>button(c,'播放',()=>{$('club').close();goHighlight(it);if(it.j===job&&v.readyState>=2)$('replay5').click();else it.j.autoplay=true})]));
+ actionPhotos(L);for(let [pid,G] of groupRows(calc,'pid'))if(pid){make(host,'h3',personLabel(pid));advice3(G,host,role)}
+}
+function listPlayers(){
+ let host=$('roster');host.replaceChildren();
+ table3(host,['球員','位置','身高','慣用手','紀錄','操作'],book.people.map(p=>[personLabel(p.id),p.spot,p.height?p.height+' cm':'—',p.arm,book.rows.filter(r=>r.pid===p.id).length,c=>{button(c,'編輯',()=>{editPid=p.id;for(let [f,k] of Object.entries({pName:'name',pNo:'no',pHeight:'height',pArm:'arm',pSpot:'spot'}))$(f).value=p[k];say('pSave','更新球員');$('pName').focus()});button(c,'刪除',()=>{if(confirm('刪除這位球員及其歷史紀錄？')){book.people=book.people.filter(a=>a!==p);book.rows=book.rows.filter(r=>r.pid!==p.id);persist();listPlayers();inputs3();$('pReset').click()}})}]))
+}
+$('pReset').onclick=()=>{editPid='';$('personForm').reset();say('pSave','加入球員')};
+$('personForm').onsubmit=e=>{e.preventDefault();if(!$('pName').value.trim())return;
+ let p={id:editPid||uid3(),name:$('pName').value.trim(),no:$('pNo').value,height:$('pHeight').value,spot:$('pSpot').value,arm:$('pArm').value};
+ if(editPid)Object.assign(byID(editPid),p);else{book.people.push(p);if(data&&!data.owner)data.owner=p.id}
+ $('pReset').click();persist();listPlayers();inputs3();notify3('已儲存 '+personLabel(p.id))};
+function trend3(){
+ let h=$('trendBody');h.replaceChildren();let k=$('trends').querySelector('.rfilter').value,L=book.rows.filter(r=>r.pid===$('athleteFilter').value&&r.role===k&&(!$('skillFilter').value||r.kind===$('skillFilter').value)).sort((a,b)=>a.day.localeCompare(b.day));
+ if(!L.length){make(h,'p','尚無符合條件的紀錄。先從影片報告指定球員並存入紀錄。');return}
+ recap3(h,L,k);make(h,'h3','每次訓練接近身體最高點的比例');
+ let daily=groupRows(L,'day');for(let [day,G] of daily){let bar=make(h,'div',null,'hbar');make(bar,'span',day);let lane=make(bar,'div'),values=G.filter(r=>valid(r.diff)),n=values.filter(r=>Math.abs(r.diff)<=.1).length;
+ make(lane,'div').style.width=(values.length?100*n/values.length:0)+'%';make(bar,'span',rate3(G,'diff'))}
+ if(daily.length<2)make(h,'small','再加入另一日的紀錄，即可比較趨勢。');
+ advice3(L,h,k);table3(h,['日期','球種','影片',k==='setter'?'到頂':'起跳至擊球','操作'],L.slice().reverse().map(a=>[a.day,a.kind,a.name.slice(-25),time3(k==='setter'?a.rise:a.delay),c=>button(c,'移除',()=>{if(confirm('移除此筆紀錄？')){book.rows=book.rows.filter(p=>p!==a);persist();trend3()}})]))
+}
+function squad3(){
+ let h=$('teamBody'),k=$('squad').querySelector('.rfilter').value,L=book.rows.filter(r=>r.role===k);h.replaceChildren();make(h,'h3','Stark Volleyball　/　'+cap3(k)+' · '+today3());
+ if(!L.length){make(h,'p','還沒有這個位置的紀錄。請先把精華存入球員檔案。');return}
+ recap3(h,L,k);let groups=groupRows(L,'pid');
+ table3(h,['球員','球數','接近最高點',k==='setter'?'出手至球到頂':'起跳至擊球','傳到擊球'],groups.map(([id,G])=>[personLabel(id),G.length,rate3(G,'diff'),time3(avg(G.map(r=>k==='setter'?r.rise:r.delay))),time3(avg(G.map(r=>r.wait)))]));
+ for(let [pid,G] of groups){make(h,'h3',personLabel(pid));advice3(G,h,k)}make(h,'small','只包括已儲存的訓練紀錄。畫面估算僅供覆盤。　Design by Dennis Chung')
+}
+function showTab(key){
+ if(busy||recording||batch||scanning)return;
+ workingTab=key;pop3('club');storageInfo();
+ for(let b of $('clubnav').children){b.classList.toggle('sel',key===b.dataset.panel);$(b.dataset.panel).hidden=key!==b.dataset.panel}
+ if(key==='players')listPlayers();if(key==='session')session3();
+ if(key==='trends'){options3('athleteFilter',playerOptions().slice(1),data?.owner||$('athleteFilter').value);options3('skillFilter',[['','所有球種'],...kinds.map(x=>[x,x])],'');$('trends').querySelector('.rfilter').value=role;trend3()}
+ if(key==='squad'){$('squad').querySelector('.rfilter').value=role;squad3()}
+}
+for(let b of $('clubnav').children)b.onclick=()=>showTab(b.dataset.panel);
+for(let el of $('trends').querySelectorAll('select'))el.onchange=trend3;
+$('squad').querySelector('select').onchange=squad3;
+$('clubBtn').onclick=()=>showTab(job?'session':'players');$('roleTop').onclick=()=>showTab('session');$('newPlayer').onclick=()=>showTab('players');
+for(let b of document.querySelectorAll('[data-close]'))b.onclick=()=>$(b.dataset.close).close();
+$('backup').onclick=()=>download(new Blob([JSON.stringify(book)],{type:'application/json'}),'Stark-Team-'+today3()+'.json');
+$('recover').onchange=async e=>{let f=e.target.files[0];e.target.value='';if(!f)return;try{let obj=JSON.parse(await f.text());if(!validBook(obj))throw Error();for(let key of ['people','rows']){let seen=new Set(book[key].map(o=>o.id));for(let a of obj[key])if(!seen.has(a.id)){book[key].push(a);seen.add(a.id)}}persist();showTab(workingTab);inputs3();notify3('已合併新球員和新紀錄。')}catch{notify3('請選擇 Stark 球隊備份檔。')}};
+$('teamPrint').onclick=()=>{$('paper3').replaceChildren($('teamBody').cloneNode(true));document.body.classList.add('printingTeam');$('club').close();window.print();document.body.classList.remove('printingTeam');showTab('squad')};
+$('teamCSV').onclick=()=>{let k=$('squad').querySelector('.rfilter').value;
+ let rows=[['球員','位置','日期','球種','影片','第一至二步秒','第二至三步秒','起跳至觸球秒','在空中秒','出手至球到頂秒','傳至擊球秒','觸球相對身體最高點秒'],...book.rows.filter(r=>r.role===k).map(r=>[personLabel(r.pid),cap3(k),r.day,r.kind,r.name,r.gap1,r.gap2,r.delay,r.flight,r.rise,r.wait,r.diff])];
+ download(new Blob(['\uFEFF'+rows.map(row=>row.map(x=>'"'+(typeof x==='number'?x.toFixed(3):String(x??'').replace(/^[\s]*[=+@-]/,"'$&").replaceAll('"','""'))+'"').join(',')).join('\r\n')],{type:'text/csv'}),'Stark-Team-'+k+'.csv')}
+
+let ds=null;
+function closeCompare(){if($('dual').open)$('dual').close();if(!ds)return;cancelAnimationFrame(ds.frame);for(let [i,video] of ds.V.entries()){video.pause();video.removeAttribute('src');video.load();URL.revokeObjectURL(ds.urls[i])}ds=null}
+$('dual').onclose=closeCompare;
+function dual3(a,b){
+ closeCompare();let items=[a,b],k=role,anchor=items.map(p=>p.d.events[k==='setter'?0:2]);if(!anchor.every(valid))return notify3('兩球都需要有出手或擊球時間。');
+ let urls=items.map(p=>URL.createObjectURL(p.j.file));
+ ds={V:[$('va'),$('vb')],anchor,offset:0,time:0,urls,running:false};
+ pop3('dual');say('syncTitle',(isSet()?'二傳出手':'攻手擊球')+'對齊');say('duPlay','同步播放');
+ let stats=$('duStats');stats.replaceChildren();let measures=items.map(p=>metrics3(p.d,p.j,p.r));
+ table3(stats,['對比',cap3(k)+' A',cap3(k)+' B'],[[isSet()?'球到頂':'起跳至擊球',...measures.map(m=>time3(isSet()?m.rise:m.delay))],['傳到擊球',...measures.map(m=>time3(m.wait))],['相對身體最高點',...measures.map(m=>!valid(m.diff)?'未能判斷':Math.abs(m.diff)<=.1?'接近最高點':(m.diff<0?'早 ':'晚 ')+time3(Math.abs(m.diff)))]]);
+ for(let [i,video] of ds.V.entries()){say(i?'duB':'duA',(i?'B':'A')+'　'+personLabel(items[i].d.owner)+' · '+items[i].j.name);video.onloadedmetadata=()=>{if(ds&&ds.V.every(v=>v.readyState>=1))duSeek(0)};video.src=urls[i];video.load()}
+}
+function duPause(){if(!ds)return;cancelAnimationFrame(ds.frame);ds.running=false;for(let v of ds.V)v.pause();say('duPlay','同步播放')}
+function duSeek(t){
+ if(!ds||!ds.V.every(v=>valid(v.duration)))return;duPause();
+ let {V,anchor:[a,b],offset}=ds;b+=offset;
+ let left=Math.max(-a,-b,-3),right=Math.min(V[0].duration-a,V[1].duration-b,2);
+ let slider=$('duSeek');slider.min=left;slider.max=right;ds.time=clamp(t,left,right);
+ V[0].currentTime=a+ds.time;V[1].currentTime=b+ds.time;duText()
+}
+function duText(){let t=ds.time;$('duSeek').value=t;say('duTime',(t>0?'+':'')+t.toFixed(2)+' 秒');say('duOffset',(ds.offset>0?'+':'')+ds.offset.toFixed(2)+' 秒')}
+$('duPlay').onclick=async()=>{
+ if(!ds||ds.running)return duPause();
+ if(ds.time>=+$('duSeek').max-.03)duSeek(+$('duSeek').min);
+ let s=ds;s.running=true;say('duPlay','暫停');
+ try{await Promise.all(s.V.map(v=>{v.playbackRate=+$('duSpeed').value;return v.play()}))}catch{duPause();return}
+ function frame(){
+ if(s!==ds||!s.running)return;let [a,b]=s.V;s.time=a.currentTime-s.anchor[0];let desired=s.anchor[1]+s.offset+s.time;
+ if(s.time>=+$('duSeek').max-.01||a.ended||b.ended)return duPause();
+ if(!b.seeking&&Math.abs(b.currentTime-desired)>.055)b.currentTime=desired;duText();s.frame=requestAnimationFrame(frame)
+ }frame()
+};
+$('duSeek').oninput=e=>duSeek(+e.target.value);$('duZero').onclick=()=>duSeek(0);
+$('duSpeed').onchange=e=>{if(ds)for(let v of ds.V)v.playbackRate=+e.target.value};
+for(let dir of [-1,1]){
+ $('du'+(dir<0?'Less':'More')).onclick=()=>duSeek(ds.time+dir/+$('fps').value);
+ $('offset'+(dir<0?'Less':'More')).onclick=()=>{ds.offset=clamp(ds.offset+dir/+$('fps').value,-Math.min(ds.anchor[1],1),Math.min(1,ds.V[1].duration-ds.anchor[1]));duSeek(ds.time)}
+}
+$('duo').onclick=()=>{let list=summaryList();if(list.length<2)return notify3('請一次選擇兩段影片，或使用同一影片中的兩個有效片段。');let a=list.find(i=>i.r===results[active])||list[0];dual3(a,list.find(q=>q.j!==a.j)||list.find(q=>q!==a))};
+$('cardBtn').onclick=async()=>{
+ if(!data||busy||recording||scanning||v.readyState<2)return;
+ let instant=data.events[isSet()?0:2]??data.paths[1][0]?.[0];
+ if(!valid(instant))return notify3('請先找到球路。');
+ let old=v.currentTime,oldFocus=focus,show=overlay;v.pause();setLoop(false);busy=true;document.querySelector('main').inert=true;
+ try{
+ focus=false;overlay=true;await frameAt(instant);draw();
+ let card=document.createElement('canvas'),g=card.getContext('2d');card.width=1080;card.height=1350;
+ let rect=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h)};
+ let ink=(txt,x,y,size,color='#fff',weight=700,max=955)=>{g.fillStyle=color;g.font=weight+' '+size+'px "Microsoft JhengHei",system-ui,sans-serif';g.fillText(txt,x,y,max)};
+ rect(0,0,1080,1350,'#0c0c0e');rect(0,0,380,12,'#f32940');ink('STARK',56,85,44);ink('VOLLEYBALL',218,85,44,'#ff344b');
+ g.textAlign='right';ink(cap3(role)+'  /  '+(data.day||today3()),1022,82,25,'#d2d2d6');g.textAlign='left';ink($('easy').querySelector('h2')?.textContent||'球路分析',56,185,55);
+ let scale=Math.min(968/c.width,555/c.height);rect(56,230,968,555,'#09090a');g.drawImage(c,540-c.width*scale/2,507-c.height*scale/2,c.width*scale,c.height*scale);
+ ink(personLabel(data.owner)+'　·　'+(data.kind||'訓練回看'),56,848,32,'#f7f7fa');
+ let rows=[...$('easy').querySelectorAll('.result5')].slice(0,3);rows.forEach((r,i)=>{let y=884+i*98;rect(56,y,968,86,'#1d1d21');ink(r.querySelector('small').firstChild.textContent,81,y+52,25,'#ff6270',600,240);ink(r.querySelector('b').textContent,345,y+56,32,'#fff',700,655)});
+ ink('按畫面估算，遮擋與拍攝角度會影響結果。',56,1232,25,'#c2c2c8',400);ink('Design by Dennis Chung',56,1302,26);
+ let blob=await new Promise(ok=>card.toBlob(ok,'image/png'));if(!blob)throw Error();download(blob,'Stark-'+role+'-'+instant.toFixed(2)+'.png')
+ }catch{notify3('未能建立圖卡，請等畫面停定再試。')}finally{focus=oldFocus;overlay=show;busy=false;document.querySelector('main').inert=false;seek(old)}
+};
+$('poseSwitch').onclick=()=>{showPose=!showPose;say('poseSwitch',showPose?'隱藏骨架':'顯示骨架');draw()};
+$('reportJump').onclick=()=>$(document.body.classList.contains('expert')?'analysis':'easy').scrollIntoView({behavior:'smooth',block:'start'});
+function map3(corners,p){
+ let A=[];
+ for(let [i,[x,y]] of corners.entries()){
+ let u=[0,1,1,0][i],v=[0,0,1,1][i];
+ A.push([x,y,1,0,0,0,-u*x,-u*y,u],[0,0,0,x,y,1,-v*x,-v*y,v])
+ }
+ for(let j=0;j<8;j++){
+ let k=j;for(let i=j+1;i<8;i++)if(Math.abs(A[i][j])>Math.abs(A[k][j]))k=i;
+ [A[j],A[k]]=[A[k],A[j]];let div=A[j][j];if(Math.abs(div)<1e-8)return null;for(let l=j;l<9;l++)A[j][l]/=div;
+ for(let i=0;i<8;i++)if(i!==j){let m=A[i][j];for(let l=j;l<9;l++)A[i][l]-=m*A[j][l]}
+ }
+ let [a,b,c,d,e,f,g,h]=A.map(v=>v[8]),[x,y]=p,z=g*x+h*y+1;
+ return [(a*x+b*y+c)/z,(d*x+e*y+f)/z]
+}
+function groundClick(x,y){
+ if(!groundMode)return;cornerList.push([x,y]);
+ if(cornerList.length===4){
+ let L=cornerList,cross=L.map(([x,y],i)=>{let [a,b]=L[(i+1)%4],[c,d]=L[(i+2)%4];return (a-x)*(d-b)-(b-y)*(c-a)});
+ if(cross.every(z=>z>.003)&&map3(L,[.5,.5])){job.ground=L;groundMode=false;refresh();notify3('已按這段影片的地面四角換算。')}
+ else{cornerList=[];notify3('四角順序有誤，請由遠端左角順時針重試。')}
+ }
+ paintGround();draw()
+}
+function paintGround(){
+ $('guideGround').hidden=!groundMode;
+ if(groundMode)say('groundText','點選半場地板的'+['網下左角','網下右角','底線右角','底線左角'][cornerList.length]+'（'+(cornerList.length+1)+' / 4）')
+}
+$('cancelGround').onclick=()=>{groundMode=false;cornerList=[];paintGround();draw()};
+function paintCorners(xy,unit,ring){if(groundMode)for(let a of cornerList)ring(xy([a[0]*v.videoWidth,a[1]*v.videoHeight]),11*unit,'white')}
+function court3(box){
+ let steps=data.auto5?.steps||[],b=bio().p;
+ if(b.f1&&b.f2&&b.f3)steps=[b.f1,b.f2,b.f3].map(([t,x,y])=>[t,x/job.w,y/job.h]);
+ if(isSet()||steps.length<1&&!b.plant)return;
+ let d=make(box,'details',null,'mini3');make(d,'summary','俯視球場 · 助跑落腳點');
+ make(d,'p','固定鏡頭拍齊己方半場時，可用地面四角換算。只投影落腳點，空中的球不投到地面。');
+ button(d,job.ground?'重新指定四角':'指定半場四角',()=>{v.pause();focus=false;modeSet(2);disarm();pen='';groundMode=true;cornerList=[];paintGround();draw();$('guideGround').scrollIntoView({block:'center'})});
+ if(!job.ground)return;
+ let m=make(d,'canvas');m.width=540;m.height=540;let g=m.getContext('2d');g.fillStyle='#202026';g.fillRect(0,0,540,540);g.lineWidth=3;g.strokeStyle='white';g.strokeRect(45,45,450,450);g.beginPath();g.moveTo(45,195);g.lineTo(495,195);g.stroke();g.font='bold 21px system-ui';g.fillStyle='white';g.fillText('球網',245,31);g.fillText('底線',245,525);
+ let points=steps.map(p=>p.slice(1));if(b.plant)points.push([b.plant[1]/job.w,b.plant[2]/job.h]);
+ let last=null;points.forEach((p,i)=>{let xy=map3(job.ground,p);if(!xy||!xy.every(z=>valid(z)&&z>=-.06&&z<=1.06))return;
+ let [x,y]=xy.map(z=>45+450*z);g.strokeStyle='#ff324c';if(last){g.beginPath();g.moveTo(...last);g.lineTo(x,y);g.stroke()}g.fillStyle='#f42340';g.beginPath();g.arc(x,y,15,0,Math.PI*2);g.fill();g.fillStyle='white';g.fillText(i===steps.length?'跳':String(i+1),x-7,y+7);last=[x,y]});
+ if(!last)make(d,'p','落腳點超出範圍，請核對半場及四角。')
+}
+
+function extras3(){
+ const h=$('easy'),r=results[active];inputs3();
+ if(!data||!h.querySelector('h2')||!data.paths[1].length)return;
+ let tip=h.querySelector('.next5'),before=tip||h.querySelector('.fine5')||h.lastElementChild;
+ let box=make(h,'div',null,'insight3');if(before&&before!==box)h.insertBefore(box,before);
+ let m=metrics3(data,job,r),a=data.auto5,instant=data.events[isSet()?0:2],pose=poseAt(instant),set=isSet();
+ function row(title,value,desc,confidence='估算'){
+ let article=make(box,'article',null,'result5');make(article,'small',title);make(article,'b',value);if(desc)make(article,'p',desc);article.dataset.level=confidence;return article
+ }
+ if(valid(instant)){
+ let feed=!!r?.feed?.length;
+ if(set){
+ if(valid(m.wait))row('二傳與攻手','約 '+time3(m.wait)+'後擊球',valid(data.set5?.partner)?'二傳出手到攻手起跳約 '+time3((data.set5.partner-data.events[0])/(bio().n.factor||1))+'。':'沒有看清攻手起跳一刻。');
+ if(valid(m.late))row('到位情況',m.late>.035?'出手前仍有明顯橫移':'出手前橫向移動較小','只按上身在畫面中的移動比較，無法確認雙腳是否站穩。');
+ let peer=summaryList().filter(p=>p.d.owner&&p.d.owner===data.owner&&p.d.kind===data.kind&&(data.kind&&data.kind!==kinds[0])).map(p=>metrics3(p.d,p.j,p.r));
+ if(peer.length>=2){let rises=peer.map(q=>q.rise).filter(valid),xs=peer.map(q=>q.x).filter(valid);
+ if(rises.length>=2)row('同球種穩定度',rises.length+' 球到頂時間相差 '+time3(Math.max(...rises)-Math.min(...rises)),xs.length>=2?'出手位置橫跨畫面寬度約 '+Math.round(100*(Math.max(...xs)-Math.min(...xs)))+'%。僅適用相同機位。':'')}
+ }else{
+ if(valid(m.drift))row('落地控制',m.drift>.08?'起跳至落地橫移較大':'起跳至落地橫移較小','按身體在畫面中的位置估算。落地後是否站穩，請用慢鏡確認。');
+ if(valid(m.gap1)&&valid(m.gap2)&&valid(a?.pace)){
+ let tr=row('助跑速度變化','離地前分三段看','比較畫面中的橫向移動。轉向鏡頭時，速度看起來會變慢。'),can=make(tr,'canvas',null,'speedPlot');
+ can.width=540;can.height=135;let g=can.getContext('2d'),s=[1,a.pace,a.pace*(a.brake??1)];g.lineWidth=4;g.strokeStyle='#f53850';g.fillStyle='#ddd';g.font='19px system-ui';g.textAlign='center';g.beginPath();
+ s.forEach((z,i)=>{let x=90+i*180,y=94-z/Math.max(...s)*73;i?g.lineTo(x,y):g.moveTo(x,y);g.fillText(['前段','中段','收步'][i],x,123)});g.stroke();
+ s.forEach((z,i)=>{g.beginPath();g.arc(90+i*180,94-z/Math.max(...s)*73,7,0,Math.PI*2);g.fill()})
+ }
+ }
+ let line=make(box,'details',null,'mini3');make(line,'summary',set?'出手位置與關節':'擺臂、擊球位置與關節');
+ let note=(n,s)=>{let p=make(line,'p');make(p,'b',n+'　');make(p,'span',s)};
+ let contact=pose&&data.paths[1][set?0:data.paths[1].length-1];
+ if(contact){
+ let above=contact[2]/job.h<pose.body[0][1];note('球與上身',above?'球在估計肩線上方。單一鏡頭無法分辨球在肩前還是肩後。':'無法確認球在肩線上方。');
+ if(valid(m.arm))note('手臂','較高一側的手肘夾角估計約 '+m.arm+'°，只代表畫面中的角度。');else note('手臂','肘或手腕輪廓不清晰，無法判斷角度。')
+ }else note('觸球位置','未能判斷，肩部或手臂不夠清晰。');
+ if(valid(data.events[1])){let pre=(data.pose||[]).filter(f=>f.t<data.events[1]&&f.t>data.events[1]-.45&&f.limbs[2]&&f.limbs[3]);
+ let high=pose?.limbs.slice(2).some(L=>L&&L[2][1]<pose.body[0][1]);
+ note('擺臂',pre.length>=2&&high&&pre.some(f=>f.limbs.slice(2).every(L=>L[2][1]>f.body[1][1]))?'可見雙手從髖部下方上擺到至少一手高於肩線。':'未看清完整後擺和上擺，不評分。')}
+ note('判讀限制','骨架依移動輪廓估算。遮擋、多人重疊、轉體或移動鏡頭時可能追錯人。核心發力、手腕旋轉及視線需靠近鏡回看。');
+ let marks=make(box,'div',null,'buttons focus3');button(marks,'回看觸球前後',()=>{setLoop(false);$('speed').value='.125';seek(instant-.35);limit3=instant+.42;play()});
+ if(valid(data.events[4]))button(marks,'檢查落地',()=>{setLoop(false);seek(data.events[4]-.22);limit3=data.events[4]+.7;play()});
+ if(r&&r.track.length>1){let d=make(box,'details',null,'mini3');d.open=set;make(d,'summary','球路示意 · 按畫面方向');let pts=data.paths[1],incoming=(r.feed||[]).map(p=>[p.t,p.x*job.w/r.w,p.y*job.h/r.h]);tracePlot(d,{a:pts[0],b:pts.at(-1),feed:incoming,pts});make(d,'p',(incoming.length?'虛線是來球，':'')+'紅線是已看到的球路，缺口不補線。')}
+ court3(box);
+ }
+ let complete=spans(data.paths[1]).length===1;
+ let label=make(h,'div',null,'evidence');h.querySelector('h2').after(label);
+ for(let [name,val] of [['球路',complete&&data.paths[1].length>=7?'清晰':'有缺口'],[set?'出手':'擊球',valid(instant)?data.est?.includes(set?0:2)?'估算':'已核對':'未能判斷'],['關節',pose?pose.limbs.some(x=>!x)?'局部估算':'估算':'未能判斷']])make(label,'span',name+' · '+val);
+ h.querySelectorAll('.result5').forEach(t=>{let title=t.querySelector('small');if(!title)return;
+ let hdr=t.querySelector('b')?.textContent||'',val=t.dataset.level||(/未能|未拍|未偵測|沒有全部|無法|看不清/.test(hdr)?'未能判斷':title.textContent==='隊員筆記'?'手動':title.textContent==='傳球方向'&&complete?'清晰':'估算');make(title,'span',val,'grade3')});
+}
+let limit3=null;
+function goodSet(d){return d&&validatePose(d.pose)&&[d.owner,d.day,d.kind].every(x=>x==null||typeof x==='string'&&x.length<180)&&(!d.set5||d.set5.partner==null||valid(d.set5.partner))}
+function saveAll(){
+ if(!job||batch||scanning)return;
+ stash();let clips=job.results.map(r=>({at:r.a.t,end:r.b.t,bank:r.bank}));
+ download(new Blob([JSON.stringify({version:1,video:meta,data,clips,ground:job.ground})],{type:'application/json'}),'Stark-'+role+'-'+today3()+'.json')
+}
+async function restoreAll(e){
+ let f=e.target.files[0],session=serial;e.target.value='';if(!f||scanning||batch)return;
+ try{
+ let o=JSON.parse(await f.text());if(session!==serial)return;
+ let check=d=>safe({version:1,video:o.video,data:d})&&goodSet(d);
+ if(o.version!==1||!check(o.data))throw Error();
+ if(o.clips&&(!Array.isArray(o.clips)||o.clips.length>160||!o.clips.every(x=>valid(x.at)&&valid(x.end)&&x.bank&&Object.entries(x.bank).every(([k,d])=>['attack','setter'].includes(k)&&k===d.role&&check(d)))))throw Error();
+ if(!confirm('還原這段影片的記錄？將取代對應球路已做的修改。'))return;
+ stash();closeExpert();role=o.data.role||'attack';roleAsked=true;v.pause();
+ for(let q of o.clips||[]){let f=job.results.find(x=>Math.abs(x.a.t-q.at)<.04&&Math.abs(x.b.t-q.end)<.04);if(f)Object.assign(f.bank,q.bank)}
+ if(Array.isArray(o.ground)&&o.ground.length===4&&o.ground.every(a=>Array.isArray(a)&&a.length===2&&a.every(valid)))job.ground=o.ground;
+ let L=o.data.paths[1],r=job.results.find(q=>L.length&&Math.abs(q.a.t-L[0][0])<.04&&Math.abs(q.b.t-L.at(-1)[0])<.04);
+ o.data.role=role;if(r){r.bank[role]=o.data;job.choice[role]=r;renderJob()}else{renderJob();active=-1;data=o.data;refresh();seek(data.events[isSet()?0:2]??0)}notify3('已還原影片記錄。')
+ }catch{notify3('記錄與影片不相符，請核對檔名及檔案大小。')}
+}
+$('restore').onchange=restoreAll;$('save').onclick=saveAll;
+
+
+let reelLive=false,reelAbort=false;
+$('club').addEventListener('close',()=>{reelAbort=true;if(job&&data&&!scanning&&!batch)refresh()});
+$('reelBtn').onclick=async()=>{
+ if(reelLive){reelAbort=true;return}
+ if(recording||busy||batch||scanning)return;
+ let items=summaryList();if(!items.length)return notify3('暫時沒有可匯出的精華。');
+ let c=document.createElement('canvas');c.width=1280;c.height=720;
+ let type=window.MediaRecorder&&['video/mp4;codecs=avc1.42001F','video/mp4','video/webm;codecs=vp8','video/webm'].find(t=>MediaRecorder.isTypeSupported(t));
+ if(!type||!c.captureStream)return notify3('此瀏覽器未能錄影。請用桌面版 Chrome 或 Edge。');
+ let g=c.getContext('2d'),vid=document.createElement('video'),rec,stream,url,chunks=[],stopped,failed=false;
+ vid.muted=true;vid.playsInline=true;vid.preload='auto';
+ reelLive=true;reelAbort=false;busy=true;
+ let inert=['clubnav','roll','batchSave'];for(let id of inert)$(id).inert=true;
+ say('reelBtn','取消匯出');$('reelState').hidden=false;
+ const waitUntil=async(test,limit=13000)=>{
+ let start=performance.now();while(!test()){if(vid.error||reelAbort||failed||performance.now()-start>limit)throw Error();await new Promise(r=>setTimeout(r,20))}
+ };
+ try{
+ stream=c.captureStream(30);rec=new MediaRecorder(stream,{mimeType:type,videoBitsPerSecond:4100000});
+ rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};rec.onerror=()=>failed=true;
+ stopped=new Promise(r=>rec.onstop=r);
+ for(let [i,{d,r,j}] of items.entries()){
+ let ref=d.events[isSet()?0:2],start=Math.max(0,isSet()?ref-.95:Math.min(d.auto5?.steps?.[0]?.[0]??ref-1.35,r.a.t)-.35),end=Math.min(j.duration,Math.max(r.b.t+.7,(d.events[4]??ref)+.5));
+ if(reelAbort)break;
+ say('reelState','匯出 '+(i+1)+' / '+items.length+'　·　半速無聲合輯，請保持視窗在前景。');
+ if(url)URL.revokeObjectURL(url);vid.src=url=URL.createObjectURL(j.file);vid.load();
+ await waitUntil(()=>vid.readyState>=2);vid.currentTime=start;await waitUntil(()=>!vid.seeking&&vid.readyState>=2);vid.playbackRate=.5;
+ let scale=Math.min(1280/vid.videoWidth,650/vid.videoHeight),w=vid.videoWidth*scale,h=vid.videoHeight*scale;
+ function drawReel(){
+ g.fillStyle='#0b0b0e';g.fillRect(0,0,1280,720);g.drawImage(vid,(1280-w)/2,(650-h)/2,w,h);
+ g.fillStyle='#f12943';g.fillRect(0,650,1280,4);g.fillStyle='white';g.font='bold 25px system-ui';g.fillText('STARK VOLLEYBALL',20,695);
+ g.font='22px system-ui';g.fillText((i+1)+' / '+items.length+'　'+cap3(role)+'　'+personLabel(d.owner),325,694,590);
+ let delta=vid.currentTime-ref;g.fillStyle=Math.abs(delta)<.12?'#ff465b':'#eee';g.fillText((isSet()?'出手':'擊球')+'估算　'+(delta>0?'+':'')+delta.toFixed(2)+' 秒',1000,694);
+ }
+ drawReel();if(!i)rec.start(1000);else rec.resume();await vid.play();
+ await waitUntil(()=>{drawReel();return vid.currentTime>=end||vid.ended},(end-start)*3000+11000);
+ vid.pause();if(i<items.length-1)rec.pause()
+ }
+ if(rec.state!=='inactive'){rec.stop();await stopped}
+ if(!reelAbort){if(!chunks.length||failed)throw Error();download(new Blob(chunks,{type}),'Stark-'+role+'-'+today3()+(type.includes('mp4')?'.mp4':'.webm'));notify3('已匯出 '+items.length+' 球精華。')}
+ }catch{if(!reelAbort)notify3('未能錄製合輯，請試用桌面版 Chrome 或 Edge，或逐球匯出。')}
+ finally{
+ if(rec&&rec.state!=='inactive')rec.stop();stream?.getTracks().forEach(t=>t.stop());vid.pause();vid.removeAttribute('src');vid.load();if(url)URL.revokeObjectURL(url);
+ reelLive=busy=false;for(let id of inert)$(id).inert=false;say('reelBtn','匯出精華合輯');$('reelState').hidden=true
+ }
+};
+
+let photoRun=0;
+$('club').addEventListener('close',()=>photoRun++);
+async function actionPhotos(items){
+ const key=++photoRun,k=role,video=document.createElement('video');video.muted=true;video.playsInline=true;
+ let previous,url;
+ const wait=async check=>{for(let i=0;i<160&&key===photoRun&&!video.error;i++){if(check())return true;await new Promise(r=>setTimeout(r,24))}return false};
+ try{
+ for(let it of items){
+ if(key!==photoRun||!$('club').open||workingTab!=='session'||reelLive)break;
+ let target=it.d.events[k==='setter'?0:2],p=it.r[k==='setter'?'a':'b'];
+ if(!valid(target)||!it.pic)continue;
+ if(it.d.thumbAt===target&&it.d.thumb3){it.pic.src=it.d.thumb3;it.pic.hidden=false;continue}
+ if(previous!==it.j){if(url)URL.revokeObjectURL(url);previous=it.j;video.src=url=URL.createObjectURL(it.j.file);video.load()}
+ if(!await wait(()=>video.readyState>=1))continue;
+ video.currentTime=target;if(!await wait(()=>!video.seeking&&video.readyState>=2))continue;
+ let c=document.createElement('canvas');c.width=320;c.height=180;let ctx=c.getContext('2d'),w=video.videoWidth,h=video.videoHeight;
+ let scale=Math.min(320/w,180/h),x=(320-w*scale)/2,y=(180-h*scale)/2;
+ ctx.fillStyle='#080808';ctx.fillRect(0,0,320,180);ctx.drawImage(video,x,y,w*scale,h*scale);
+ if(Math.abs(target-p.t)<.09){ctx.beginPath();ctx.arc(x+w*scale*p.x/it.r.w,y+h*scale*p.y/it.r.h,9,0,Math.PI*2);ctx.lineWidth=4;ctx.strokeStyle='#151515';ctx.stroke();ctx.lineWidth=2.5;ctx.strokeStyle='#ff324c';ctx.stroke()}
+ const jpeg=c.toDataURL('image/jpeg',.79);
+ Object.defineProperties(it.d,{thumbAt:{value:target,configurable:true},thumb3:{value:jpeg,configurable:true}});
+ it.pic.src=jpeg;it.pic.hidden=false
+ }
+ }catch{}finally{video.removeAttribute('src');video.load();if(url)URL.revokeObjectURL(url)}
+}
+
+$('goReport').onclick=$('reportJump').onclick;
 
 
 
